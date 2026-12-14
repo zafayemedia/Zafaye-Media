@@ -8,7 +8,7 @@ import { categoryLabel } from "@/lib/work-category";
 import { PORTFOLIO_DRIVE_LINK } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Case Studies — Zafaye Media",
+  title: "Case Studies | Zafaye Media",
   description:
     "Selected client work from Zafaye Media across paid social, content, store builds and branding.",
 };

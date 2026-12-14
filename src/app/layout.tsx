@@ -22,14 +22,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: `${SITE.name} — ${SITE.tagline}`,
+  title: `${SITE.name} | ${SITE.tagline}`,
   description:
     "Zafaye Media is a digital marketing agency running paid social, organic content, clipping campaigns, websites and Shopify builds, and branding for businesses in Pakistan and the US.",
-  icons: {
-    icon: "/logo-primary-transparent.png",
-    shortcut: "/logo-primary-transparent.png",
-    apple: "/logo-primary.png",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${archivo.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-black text-white">
+      <body className="min-h-full flex flex-col">
         <OrganizationSchema />
         <SectionObserver />
         <Header />

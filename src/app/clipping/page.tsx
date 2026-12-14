@@ -5,7 +5,7 @@ import Lines from "@/components/motion/Lines";
 import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Clipping for Brands — Zafaye Media",
+  title: "Clipping for Brands | Zafaye Media",
   description:
     "Turn the content you already have into short vertical clips posted at volume across a network of pages. Paid on views delivered.",
 };
@@ -19,7 +19,7 @@ export default function ClippingPage() {
         <div className="zm-glow" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-hero-meta">
-            <span>clipping — for brands</span>
+            <span>clipping for brands</span>
             <span>paid on views delivered</span>
           </div>
           <Lines as="h1" className="zm-disp zm-h-xl" lines={["one video.", "a hundred places."]} />
@@ -28,7 +28,7 @@ export default function ClippingPage() {
             volume across a network of real pages. You pay for the views that actually land, not
             for a content retainer.
           </p>
-          <Link href="#enquire" className="zm-btn" style={{ marginTop: "40px", width: "fit-content" }}>
+          <Link href="#inquire" className="zm-btn" style={{ marginTop: "40px", width: "fit-content" }}>
             talk to us about a campaign <span>&#8594;</span>
           </Link>
         </div>
@@ -39,7 +39,7 @@ export default function ClippingPage() {
           {[...FOOTAGE_WORDS, ...FOOTAGE_WORDS].map((word, i) => (
             <span key={`${word}-${i}`}>
               {word}
-              <i>&#9679;</i>
+              <i />
             </span>
           ))}
         </div>
@@ -259,7 +259,7 @@ export default function ClippingPage() {
                 <li>no footage and no plan to make any</li>
                 <li>a product that cannot be shown on video</li>
                 <li>you need every post approved individually</li>
-                <li>you are looking for guaranteed sales, not reach</li>
+                <li>you need a promised number of sales, not reach</li>
               </ul>
             </div>
           </div>
@@ -267,7 +267,7 @@ export default function ClippingPage() {
       </section>
 
       {/* 06 start a campaign */}
-      <section className="zm-sec" id="enquire">
+      <section className="zm-sec" id="inquire">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">06</span>
@@ -287,7 +287,7 @@ export default function ClippingPage() {
               <div className="zm-note-box">
                 <p>
                   Prefer to talk first? WhatsApp {SITE.phoneDisplay} or email{" "}
-                  <a href={`mailto:${SITE.email}`} style={{ color: "var(--zm-orange)" }}>
+                  <a href={`mailto:${SITE.email}`} className="zm-link">
                     {SITE.email}
                   </a>
                   .

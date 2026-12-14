@@ -4,7 +4,7 @@ import Lines from "@/components/motion/Lines";
 import { CLIPPER_WHAT_HAPPENS_NEXT, CLIPPER_WHAT_HAPPENS_NEXT_NOTE } from "@/lib/clipper-data";
 
 export const metadata: Metadata = {
-  title: "Application Received — Zafaye Media",
+  title: "Application Received | Zafaye Media",
   description: "Your clipper application has been received.",
 };
 

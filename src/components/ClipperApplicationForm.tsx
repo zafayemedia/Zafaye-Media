@@ -201,7 +201,6 @@ function RadioGroup({
               type="radio"
               name={name}
               value={option}
-              style={{ accentColor: "var(--zm-orange)" }}
               aria-describedby={error ? `${name}-error` : undefined}
             />
             {option}
@@ -232,7 +231,7 @@ function CheckboxField({ name, label, errors }: { name: string; label: string; e
           type="checkbox"
           name={name}
           value="true"
-          style={{ marginTop: "3px", accentColor: "var(--zm-orange)" }}
+          style={{ marginTop: "3px" }}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${name}-error` : undefined}
         />
@@ -432,7 +431,7 @@ export default function ClipperApplicationForm() {
       <CheckboxField name="age_confirmed" label="I am 18 years or older" errors={errors} />
 
       <p className="zm-mark-num" style={{ margin: "40px 0 -10px" }}>
-        your pages — fill in at least one
+        your pages, fill in at least one
       </p>
       <FieldError id="page_urls-error" message={errors.page_urls} />
       <TextField name="instagram_url" label="instagram url" type="url" errors={errors} placeholder="https://instagram.com/yourpage" />
@@ -495,7 +494,7 @@ export default function ClipperApplicationForm() {
       {status === "error" && (
         <p style={{ color: "var(--zm-orange)", fontSize: "0.85rem", marginTop: "20px" }}>
           {errorMessage} You can also reach us directly at{" "}
-          <a href={`mailto:${SITE.email}`} style={{ textDecoration: "underline" }}>
+          <a href={`mailto:${SITE.email}`} className="zm-link">
             {SITE.email}
           </a>
           .
@@ -505,11 +504,11 @@ export default function ClipperApplicationForm() {
       <div className="zm-form-foot">
         <p>
           By submitting this application you agree to our{" "}
-          <Link href="/privacy" style={{ textDecoration: "underline" }}>
+          <Link href="/privacy" className="zm-link">
             privacy policy
           </Link>{" "}
           and{" "}
-          <Link href="/terms" style={{ textDecoration: "underline" }}>
+          <Link href="/terms" className="zm-link">
             terms &amp; conditions
           </Link>
           .

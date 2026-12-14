@@ -1,8 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  --color-zafaye-orange: #fa7317;
-
   --font-display: var(--font-archivo);
   --font-body: var(--font-inter);
 }
@@ -23,14 +21,17 @@ html {
 
 body {
   background: #000000;
-  color: #ffffff;
+  color: #ededef;
+  color-scheme: dark;
+  accent-color: #ededef;
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
-  line-height: 1.55;
+  font-weight: 300;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: var(--color-zafaye-orange);
+  background: #ededef;
   color: #000000;
 }
 
@@ -78,13 +79,13 @@ body {
 }
 .zm-h-md {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 .zm-body {
   font-family: var(--font-inter), sans-serif;
   font-weight: 300;
   color: var(--zm-muted);
-  font-size: clamp(0.98rem, 1.15vw, 1.06rem);
+  font-size: 1rem;
   line-height: 1.6;
   max-width: 62ch;
 }
@@ -127,23 +128,21 @@ a.zm-focus,
 .zm-nav {
   max-width: var(--zm-maxw);
   margin: 0 auto;
-  padding: 22px 28px;
+  padding: 16px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px;
 }
+/* Supplied horizontal logo. Never below 120px wide (brand guidelines p.9). */
 .zm-brand {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: -0.01em;
-  text-transform: lowercase;
-  color: var(--zm-text);
+  display: block;
+  flex: none;
 }
-.zm-brand i {
-  font-style: normal;
-  color: var(--zm-orange);
+.zm-brand img {
+  display: block;
+  width: 153px;
+  height: auto;
 }
 .zm-nav-links {
   list-style: none;
@@ -153,7 +152,9 @@ a.zm-focus,
   padding: 0;
 }
 .zm-nav-links a {
-  font-size: 0.86rem;
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 0.8125rem;
   color: var(--zm-muted);
   text-transform: lowercase;
   transition: color 0.2s;
@@ -165,7 +166,7 @@ a.zm-focus,
 .zm-nav-cta {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   border: 1px solid var(--zm-line);
   border-radius: 999px;
   padding: 10px 22px;
@@ -193,7 +194,13 @@ a.zm-focus,
   margin: 5px 0;
 }
 
-/* glow */
+/* glow. The parent needs its own stacking context, otherwise z-index -1 puts
+   the glow behind the black page ground and it never shows. */
+.zm-hero,
+.zm-phead,
+.zm-cta {
+  isolation: isolate;
+}
 .zm-glow {
   position: absolute;
   z-index: -1;
@@ -207,6 +214,9 @@ a.zm-focus,
 }
 
 /* hero */
+.zm-hero > .zm-wrap {
+  width: 100%;
+}
 .zm-hero {
   min-height: 100vh;
   display: flex;
@@ -256,7 +266,7 @@ a.zm-focus,
 
 /* sections */
 .zm-sec {
-  padding: 120px 0;
+  padding: 84px 0;
   position: relative;
 }
 .zm-sec::before,
@@ -279,19 +289,21 @@ a.zm-focus,
 .zm-sec-label {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  margin-bottom: 64px;
+  gap: 10px;
+  margin-bottom: 56px;
 }
 .zm-sec-label .zm-mark-num {
   color: var(--zm-orange);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
 }
 .zm-sec-label h2 {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   text-transform: lowercase;
-  letter-spacing: -0.01em;
-  color: var(--zm-text);
+  letter-spacing: 0.05em;
+  color: var(--zm-orange);
   margin: 0;
 }
 
@@ -312,14 +324,15 @@ a.zm-focus,
 .zm-intro-cols h3 {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 1.02rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   margin: 0 0 10px;
   color: var(--zm-text);
 }
 .zm-intro-cols p {
   color: var(--zm-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -343,14 +356,15 @@ a.zm-focus,
 .zm-stack h3 {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 1.02rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   margin: 0 0 10px;
   color: var(--zm-text);
 }
 .zm-stack p {
   color: var(--zm-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -377,13 +391,19 @@ a.zm-focus,
   text-transform: lowercase;
   color: var(--zm-muted);
   white-space: nowrap;
-  padding: 0 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
 }
+/* Round separator, centred between the words. Drawn, not typed, so it never
+   reads as a full stop. */
 .zm-strip-track i {
-  font-style: normal;
-  color: var(--zm-orange);
-  align-self: center;
-  font-size: 0.62rem;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zm-orange);
 }
 @keyframes zm-slide {
   to {
@@ -424,9 +444,9 @@ a.zm-focus,
 }
 .zm-cap h3 {
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   margin: 0;
   color: var(--zm-text);
@@ -492,7 +512,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-w-item p {
   color: var(--zm-muted);
-  font-size: 0.93rem;
+  font-size: 1rem;
   margin-top: 26px;
   max-width: 46ch;
   flex: 1;
@@ -509,7 +529,7 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: 2.4rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   color: var(--zm-orange);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -536,7 +556,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-more h3 {
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1.3rem;
   text-transform: lowercase;
   letter-spacing: -0.02em;
@@ -578,9 +598,9 @@ a.zm-cap:hover .zm-go {
 }
 .zm-tier .zm-name {
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
-  font-size: 1.9rem;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   color: var(--zm-text);
 }
@@ -588,7 +608,7 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: 2.2rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   margin-top: 24px;
   text-transform: lowercase;
   color: var(--zm-text);
@@ -602,7 +622,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-tier .zm-note {
   color: var(--zm-muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
   margin-top: 22px;
 }
 .zm-tier ul {
@@ -632,7 +652,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-tier .zm-flag {
   display: block;
-  color: var(--zm-orange);
+  color: var(--zm-text);
   font-size: 0.76rem;
   text-transform: lowercase;
   margin-top: 18px;
@@ -691,9 +711,9 @@ a.zm-cap:hover .zm-go {
 }
 .zm-panel .zm-name {
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
-  font-size: 1.8rem;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   color: var(--zm-text);
 }
@@ -701,7 +721,7 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: 2rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   margin-top: 22px;
   text-transform: lowercase;
   line-height: 1.1;
@@ -717,7 +737,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-panel .zm-note {
   color: var(--zm-muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin-top: 20px;
 }
 .zm-panel ul {
@@ -747,7 +767,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-panel .zm-flag {
   display: block;
-  color: var(--zm-orange);
+  color: var(--zm-text);
   font-size: 0.76rem;
   text-transform: lowercase;
   margin-top: 16px;
@@ -819,7 +839,7 @@ a.zm-cap:hover .zm-go {
   flex-direction: column;
 }
 .zm-voice .zm-q {
-  color: var(--zm-orange);
+  color: var(--zm-dim);
   font-family: var(--font-archivo), sans-serif;
   font-size: 1.6rem;
   line-height: 1;
@@ -827,7 +847,7 @@ a.zm-cap:hover .zm-go {
   margin-bottom: 20px;
 }
 .zm-voice .zm-stars {
-  color: var(--zm-orange);
+  color: var(--zm-text);
   font-size: 0.85rem;
   letter-spacing: 0.22em;
   margin-bottom: 20px;
@@ -899,22 +919,22 @@ a.zm-cap:hover .zm-go {
   border-top: 1px solid var(--zm-line);
 }
 .zm-step .zm-n {
-  color: var(--zm-orange);
+  color: var(--zm-dim);
   font-family: var(--font-archivo), sans-serif;
   font-size: 0.8rem;
 }
 .zm-step h3 {
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
-  font-size: 1.55rem;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   margin: 18px 0 14px;
   color: var(--zm-text);
 }
 .zm-step p {
   color: var(--zm-muted);
-  font-size: 0.93rem;
+  font-size: 1rem;
   margin: 0;
 }
 
@@ -941,7 +961,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-field label em {
   font-style: normal;
-  color: var(--zm-orange);
+  color: var(--zm-text);
 }
 .zm-field input:not([type="checkbox"]):not([type="radio"]),
 .zm-field select,
@@ -1005,32 +1025,92 @@ a.zm-cap:hover .zm-go {
   gap: 12px;
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 0.95rem;
-  background: var(--zm-orange);
-  color: #0b0500;
-  padding: 16px 34px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  background: var(--zm-text);
+  color: var(--zm-raise);
+  padding: 12px 26px;
   border-radius: 999px;
   text-transform: lowercase;
-  border: 0;
+  border: 1px solid var(--zm-text);
   cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.zm-btn span {
   transition: transform 0.2s;
 }
-.zm-btn:hover {
-  transform: translateY(-2px);
+.zm-btn:hover span {
+  transform: translateX(4px);
 }
 .zm-btn-line {
   background: transparent;
   color: var(--zm-text);
-  border: 1px solid var(--zm-line);
+  border-color: var(--zm-line);
 }
 .zm-btn-line:hover {
   border-color: var(--zm-orange);
   color: var(--zm-orange);
 }
 
+/* inline text links */
+.zm-link {
+  color: var(--zm-text);
+  transition: color 0.2s;
+}
+.zm-link:hover {
+  color: var(--zm-orange);
+}
+
+/* floating WhatsApp button */
+.zm-wa {
+  background: var(--zm-raise);
+  color: var(--zm-text);
+  border: 1px solid var(--zm-line);
+  transition: border-color 0.2s, color 0.2s;
+}
+.zm-wa:hover {
+  border-color: var(--zm-orange);
+  color: var(--zm-orange);
+}
+
+/* Labels, captions and footer navigation: Archivo 400. Inter is for running
+   text only (brand guidelines p.15). */
+.zm-hero-meta,
+.zm-phead .zm-meta,
+.zm-scroll-hint,
+.zm-cap-head .zm-side,
+.zm-cap .zm-tags,
+.zm-w-item .zm-cat,
+.zm-w-res > span,
+.zm-tier .zm-n,
+.zm-tier .zm-flag,
+.zm-tier .zm-start,
+.zm-panel .zm-n,
+.zm-panel .zm-flag,
+.zm-panel .zm-start,
+.zm-incl h4,
+.zm-voice .zm-who,
+.zm-trust .zm-lbl,
+.zm-step .zm-n,
+.zm-field label,
+.zm-big-num span,
+.zm-feat .zm-cat,
+.zm-feat .zm-lbl,
+.zm-metric > span,
+.zm-card .zm-cat,
+.zm-card .zm-res > span,
+.zm-direct small,
+.zm-clause .zm-n,
+.zm-f-grid h4,
+.zm-f-grid ul a,
+.zm-f-bottom {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+}
+
 /* closing CTA */
 .zm-cta {
-  padding: 150px 0 130px;
+  padding: 84px 0;
   position: relative;
   text-align: center;
 }
@@ -1198,8 +1278,15 @@ a.zm-cap:hover .zm-go {
   .zm-burger {
     display: block;
   }
-  .zm-sec {
-    padding: 84px 0;
+  .zm-nav {
+    gap: 12px;
+    padding: 14px 20px;
+  }
+  .zm-brand {
+    margin-right: auto;
+  }
+  .zm-brand img {
+    width: 138px;
   }
   .zm-hero {
     min-height: 88vh;
@@ -1216,6 +1303,12 @@ a.zm-cap:hover .zm-go {
   }
 }
 
+@media (max-width: 359px) {
+  .zm-nav-cta {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .zm-strip-track {
     animation: none;
@@ -1229,7 +1322,7 @@ a.zm-cap:hover .zm-go {
    ========================================================================== */
 
 .zm-phead {
-  padding: 190px 0 100px;
+  padding: 190px 0 84px;
   position: relative;
 }
 .zm-phead .zm-meta {
@@ -1273,10 +1366,10 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: clamp(2.2rem, 4vw, 3.2rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   line-height: 1;
   display: block;
-  color: var(--zm-orange);
+  color: var(--zm-text);
   font-variant-numeric: tabular-nums;
 }
 .zm-big-num span {
@@ -1308,8 +1401,8 @@ a.zm-cap:hover .zm-go {
   align-items: center;
   gap: 20px;
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
-  font-size: 1.2rem;
+  font-weight: 400;
+  font-size: 1.25rem;
   letter-spacing: -0.02em;
   text-transform: lowercase;
   color: var(--zm-text);
@@ -1320,7 +1413,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-faq summary::after {
   content: "+";
-  color: var(--zm-orange);
+  color: var(--zm-muted);
   font-size: 1.2rem;
   flex: none;
 }
@@ -1332,7 +1425,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-faq p {
   color: var(--zm-muted);
-  font-size: 0.94rem;
+  font-size: 1rem;
   padding: 0 0 28px;
   max-width: 64ch;
   margin: 0;
@@ -1348,7 +1441,7 @@ a.zm-cap:hover .zm-go {
 .zm-filters button {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   padding: 9px 20px;
   border-radius: 999px;
   cursor: pointer;
@@ -1362,8 +1455,8 @@ a.zm-cap:hover .zm-go {
   color: var(--zm-text);
 }
 .zm-filters button[aria-pressed="true"] {
-  color: var(--zm-orange);
-  border-color: var(--zm-orange);
+  color: var(--zm-text);
+  border-color: var(--zm-text);
 }
 .zm-feat {
   display: grid;
@@ -1385,14 +1478,14 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: clamp(2rem, 4vw, 3.2rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   text-transform: lowercase;
   margin: 14px 0 24px;
   color: var(--zm-text);
 }
 .zm-feat p {
   color: var(--zm-muted);
-  font-size: 0.97rem;
+  font-size: 1rem;
   max-width: 48ch;
   margin: 0;
 }
@@ -1415,7 +1508,7 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: 2.6rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   line-height: 1;
   display: block;
   font-variant-numeric: tabular-nums;
@@ -1453,16 +1546,16 @@ a.zm-cap:hover .zm-go {
 }
 .zm-card .zm-who {
   font-family: var(--font-archivo), sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1.5rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   text-transform: lowercase;
   margin: 12px 0 20px;
   color: var(--zm-text);
 }
 .zm-card p {
   color: var(--zm-muted);
-  font-size: 0.9rem;
+  font-size: 1rem;
   flex: 1;
   margin: 0;
 }
@@ -1475,7 +1568,7 @@ a.zm-cap:hover .zm-go {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 300;
   font-size: 2rem;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   color: var(--zm-orange);
   line-height: 1;
   display: block;
@@ -1524,7 +1617,7 @@ a.zm-cap:hover .zm-go {
   transition: color 0.15s;
 }
 .zm-rating-row button.zm-on {
-  color: var(--zm-orange);
+  color: var(--zm-text);
 }
 
 /* contact page: direct-details list */
@@ -1569,7 +1662,7 @@ a.zm-cap:hover .zm-go {
 .zm-legal h3 {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   text-transform: lowercase;
   letter-spacing: -0.02em;
   margin: 0 0 14px;
@@ -1592,7 +1685,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-clause p {
   color: var(--zm-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   max-width: 70ch;
   margin: 0;
 }
@@ -1608,7 +1701,7 @@ a.zm-cap:hover .zm-go {
 }
 .zm-clause li {
   color: var(--zm-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   max-width: 70ch;
   padding-left: 20px;
   position: relative;
@@ -1649,6 +1742,8 @@ a.zm-cap:hover .zm-go {
   transform: translateY(12px);
   transition: opacity 500ms ease-out 150ms, transform 500ms ease-out 150ms;
 }
+/* The footer is not a watched section, so its text must not wait for one. */
+.zm-footer .zm-body,
 .zm-inview .zm-sec-label,
 .zm-inview .zm-body,
 .zm-inview .zm-hero-meta,

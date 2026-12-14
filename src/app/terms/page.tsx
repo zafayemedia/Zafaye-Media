@@ -4,7 +4,7 @@ import Lines from "@/components/motion/Lines";
 import { TERMS_INTRO, TERMS_LAST_UPDATED, TERMS_SECTIONS } from "@/lib/terms-data";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — Zafaye Media",
+  title: "Terms & Conditions | Zafaye Media",
   description: "Terms and conditions covering work carried out by Zafaye Media.",
 };
 

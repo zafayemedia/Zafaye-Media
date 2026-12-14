@@ -129,7 +129,7 @@ export const META_ADS_INCLUDED = [
 
 export const SOCIAL_TIERS: Tier[] = [
   {
-    name: "Tier 1 — Presence",
+    name: "Tier 1: Presence",
     price: "PKR 15,000",
     priceNote: "per month",
     features: [
@@ -142,7 +142,7 @@ export const SOCIAL_TIERS: Tier[] = [
     ],
   },
   {
-    name: "Tier 2 — Growth",
+    name: "Tier 2: Growth",
     price: "PKR 25,000",
     priceNote: "per month",
     highlight: true,
@@ -158,7 +158,7 @@ export const SOCIAL_TIERS: Tier[] = [
     ],
   },
   {
-    name: "Tier 3 — Authority & Scale",
+    name: "Tier 3: Authority & Scale",
     price: "PKR 40,000",
     priceNote: "per month",
     features: [
@@ -180,7 +180,7 @@ export const BRANDING_TIER: Tier = {
   price: "PKR 10,000",
   features: [
     "Logo system: primary and secondary marks",
-    "Colour palette",
+    "Color palette",
     "Typography system, up to 3 typefaces",
     "Basic usage rules: clear space and minimum size",
   ],

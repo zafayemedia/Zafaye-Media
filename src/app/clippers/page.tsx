@@ -4,7 +4,7 @@ import Lines from "@/components/motion/Lines";
 import { CLIPPER_FAQ } from "@/lib/clipper-data";
 
 export const metadata: Metadata = {
-  title: "Work as a Clipper — Zafaye Media",
+  title: "Work as a Clipper | Zafaye Media",
   description: "Own a page? Get paid per 1,000 views for posting campaign clips from your own account.",
 };
 
@@ -15,7 +15,7 @@ export default function ClippersPage() {
         <div className="zm-glow" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-hero-meta">
-            <span>clipping — for page owners</span>
+            <span>clipping for page owners</span>
             <span>paid on views delivered</span>
           </div>
           <Lines as="h1" className="zm-disp zm-h-xl" lines={["you already run", "the page."]} />
@@ -52,7 +52,7 @@ export default function ClippersPage() {
             </div>
             <div>
               <b>paid worldwide</b>
-              <span>bank transfer in the us, crypto in most other countries — confirmed at onboarding</span>
+              <span>bank transfer in the us, crypto in most other countries, confirmed at onboarding</span>
             </div>
             <div>
               <b>in writing</b>
@@ -190,7 +190,7 @@ export default function ClippersPage() {
               <div className="zm-note-box">
                 <p>
                   Working with brands instead?{" "}
-                  <a href="/clipping" style={{ color: "var(--zm-orange)" }}>
+                  <a href="/clipping" className="zm-link">
                     Start a clipping campaign here.
                   </a>
                 </p>

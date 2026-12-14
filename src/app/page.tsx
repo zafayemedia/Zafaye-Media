@@ -8,7 +8,7 @@ import { CASE_STUDIES, MARQUEE_ONLY_NAMES } from "@/lib/portfolio-data";
 import { META_ADS_TIERS, SOCIAL_TIERS, BRANDING_TIER, LEADBRIDGE } from "@/lib/services-data";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} — Digital Marketing Agency, Pakistan & US`,
+  title: `${SITE.name} | Digital Marketing Agency, Pakistan & US`,
   description: `${SITE.tagline}. Paid social, organic content, clipping campaigns, websites and Shopify builds, and branding for businesses in Pakistan and the US.`,
 };
 
@@ -18,11 +18,11 @@ export const revalidate = 30;
 
 const SERVICE_WORDS = [
   "paid social",
-  "content & clipping",
-  "short form video",
+  "social & content",
+  "clipping",
   "websites & shopify",
   "branding",
-  "lead handling",
+  "leadbridge",
 ];
 
 const CAPABILITIES = [
@@ -53,7 +53,7 @@ const CAPABILITIES = [
   {
     n: "05",
     name: "branding",
-    tags: ["identity", "type systems", "colour", "guidelines"],
+    tags: ["identity", "type systems", "color", "guidelines"],
     href: "/services#brand",
   },
   {
@@ -189,7 +189,7 @@ export default function Home() {
           {[...SERVICE_WORDS, ...SERVICE_WORDS].map((word, i) => (
             <span key={`${word}-${i}`}>
               {word}
-              <i>&#9679;</i>
+              <i />
             </span>
           ))}
         </div>
@@ -266,7 +266,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04 ways to start — light section, trial tier inverted for emphasis */}
+      {/* 04 ways to start */}
       <section className="zm-sec">
         <div className="zm-wrap">
           <div className="zm-sec-label">
@@ -350,7 +350,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 client voices — light section, review cards stay dark islands */}
+      {/* 05 client voices */}
       <section className="zm-sec">
         <div className="zm-wrap">
           <div className="zm-sec-label">

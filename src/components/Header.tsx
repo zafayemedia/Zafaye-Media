@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/lib/constants";
@@ -28,7 +29,13 @@ export default function Header() {
     <header className={`zm-header${stuck ? " zm-stuck" : ""}`}>
       <nav className="zm-nav">
         <Link href="/" onClick={handleLogoClick} className="zm-brand">
-          zafaye media<i>.</i>
+          <Image
+            src="/logo-horizontal-white.svg"
+            alt="Zafaye Media"
+            width={153}
+            height={40}
+            loading="eager"
+          />
         </Link>
 
         <ul className={`zm-nav-links${open ? " zm-open" : ""}`}>

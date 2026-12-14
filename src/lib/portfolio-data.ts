@@ -26,7 +26,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Thaheem Farms",
-    category: "Mango orchard, Multan — export and domestic",
+    category: "Mango orchard, Multan, export and domestic",
     stat: "7x",
     statLabel: "ROAS",
     summary:
@@ -34,7 +34,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Nakhlistan PK",
-    category: "Organic products — flagship: choco-filled almond dates",
+    category: "Organic products, flagship: choco-filled almond dates",
     stat: "0 → 4-5/day",
     statLabel: "Daily orders, minimal ad budget",
     summary:
@@ -58,7 +58,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Zafaye CLO",
-    category: "Clothing brand, US — tradition revival",
+    category: "Clothing brand, US, tradition revival",
     stat: "Full-service",
     statLabel: "Design, website, and social",
     summary:
@@ -122,7 +122,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     client: "Hyzora",
-    category: "Jewellery brand, Islamabad",
+    category: "Jewelry brand, Islamabad",
     stat: "Meta ads launched",
     statLabel: "Campaign structured and running",
     summary:

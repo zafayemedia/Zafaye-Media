@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CLIPPER_LINK, SITE, whatsappLink } from "@/lib/constants";
 
@@ -10,7 +11,12 @@ export default function Footer() {
         <div className="zm-f-grid">
           <div className="zm-f-brand">
             <span className="zm-brand">
-              zafaye media<i>.</i>
+              <Image
+                src="/logo-horizontal-white.svg"
+                alt="Zafaye Media"
+                width={153}
+                height={40}
+              />
             </span>
             <p className="zm-body">Working with brands across Pakistan and the US.</p>
             <address className="zm-f-legal">

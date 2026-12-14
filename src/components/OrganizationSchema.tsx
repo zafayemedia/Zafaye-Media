@@ -14,7 +14,7 @@ export default function OrganizationSchema() {
     name: SITE.legalName,
     alternateName: SITE.name,
     ...(SITE_URL ? { url: SITE_URL } : {}),
-    logo: `${SITE_URL}/logo-primary-transparent.png`,
+    logo: `${SITE_URL}/logo-avatar.png`,
     email: SITE.email,
     telephone: `+${SITE.whatsappNumber}`,
     contactPoint: {

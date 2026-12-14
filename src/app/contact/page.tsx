@@ -5,7 +5,7 @@ import Lines from "@/components/motion/Lines";
 import { SITE, whatsappLink } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Contact — Zafaye Media",
+  title: "Contact | Zafaye Media",
   description: "Send a brief to Zafaye Media. WhatsApp, email, or the inquiry form. Replies within one working day.",
 };
 
@@ -43,7 +43,7 @@ export default async function ContactPage({
               </div>
               <div className="zm-direct">
                 <a href={whatsappLink("Hi, I'd like to get in touch with Zafaye Media.")} target="_blank" rel="noreferrer">
-                  <small>whatsapp — fastest</small>
+                  <small>whatsapp, the fastest way</small>
                   <b>{SITE.phoneDisplay}</b>
                 </a>
                 <a href={`mailto:${SITE.email}`}>
@@ -72,7 +72,7 @@ export default async function ContactPage({
               <div className="zm-note-box">
                 <p>
                   Own a page and want to clip for campaigns instead?{" "}
-                  <Link href="/clippers" style={{ color: "var(--zm-orange)" }}>
+                  <Link href="/clippers" className="zm-link">
                     Apply as a clipper here.
                   </Link>
                 </p>

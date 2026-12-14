@@ -4,7 +4,7 @@ import Lines from "@/components/motion/Lines";
 import { PRIVACY_INTRO, PRIVACY_LAST_UPDATED, PRIVACY_SECTIONS } from "@/lib/privacy-data";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Zafaye Media",
+  title: "Privacy Policy | Zafaye Media",
   description: "How Zafaye Media collects, uses, and protects your personal information.",
 };
 

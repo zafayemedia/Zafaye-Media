@@ -4,7 +4,7 @@ import Lines from "@/components/motion/Lines";
 import { isSupabaseConfigured, supabase, type Review } from "@/lib/supabase";
 
 export const metadata: Metadata = {
-  title: "Reviews — Zafaye Media",
+  title: "Reviews | Zafaye Media",
   description: "Client reviews for Zafaye Media. Published only after the working relationship is verified.",
 };
 

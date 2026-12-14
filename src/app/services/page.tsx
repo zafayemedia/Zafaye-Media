@@ -10,7 +10,7 @@ import {
 } from "@/lib/services-data";
 
 export const metadata: Metadata = {
-  title: "Services & Pricing — Zafaye Media",
+  title: "Services & Pricing | Zafaye Media",
   description:
     "Paid social, social and content, clipping, websites and Shopify, branding and lead handling. Full packages and pricing.",
 };
@@ -392,7 +392,7 @@ export default function ServicesPage() {
             Every account gets the same creative standard: modest, halal, consistent with Islamic
             principles. This is a positioning choice, not a footnote, and you can read the full
             policy in our{" "}
-            <Link href="/terms" style={{ color: "var(--zm-orange)" }}>
+            <Link href="/terms" className="zm-link">
               terms
             </Link>
             .

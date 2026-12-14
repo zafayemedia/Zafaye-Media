@@ -77,7 +77,7 @@ export async function POST(request: Request) {
     await sendNotificationEmail(
       `New inquiry: ${inquiry.service}`,
       `
-        <h2>New inquiry — ${inquiry.service}</h2>
+        <h2>New inquiry: ${inquiry.service}</h2>
         <p><strong>Name:</strong> ${inquiry.full_name}</p>
         <p><strong>Email:</strong> ${inquiry.email}</p>
         <p><strong>Phone / WhatsApp:</strong> ${inquiry.phone}</p>
