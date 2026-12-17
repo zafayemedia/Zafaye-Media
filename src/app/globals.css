@@ -294,13 +294,13 @@ a.zm-focus,
 }
 .zm-sec-label .zm-mark-num {
   color: var(--zm-orange);
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   letter-spacing: 0.05em;
 }
 .zm-sec-label h2 {
   font-family: var(--font-archivo), sans-serif;
   font-weight: 400;
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   text-transform: lowercase;
   letter-spacing: 0.05em;
   color: var(--zm-orange);
@@ -2366,55 +2366,144 @@ body::before {
     justify-content: center;
     text-align: center;
   }
-  .zm-tiergrid .zm-panel {
-    padding: 30px 22px;
-  }
-
-  /* tables become stacked blocks, one per row */
+  /* tables become grids: the row label spans the width, the three tiers
+     sit side by side underneath it */
   .zm-table,
-  .zm-table tbody,
-  .zm-table tr,
-  .zm-table th,
-  .zm-table td {
+  .zm-table thead,
+  .zm-table tbody {
     display: block;
     width: 100%;
   }
-  .zm-table thead {
+  .zm-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    border-bottom: 1px solid var(--zm-line-soft);
+    padding: 14px 0;
+  }
+  .zm-table th,
+  .zm-table td {
+    display: block;
+    width: auto;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .zm-table tbody th {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  .zm-table td {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .zm-table small {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+  /* the glance table names the tier in each cell, so its header row goes */
+  .zm-glance thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-  .zm-table tr {
-    border-bottom: 1px solid var(--zm-line);
-    padding: 14px 0;
+  .zm-glance td b {
+    font-size: 1rem;
   }
-  .zm-table th,
-  .zm-table td {
-    border: 0;
-    padding: 6px 0;
+  .zm-glance .zm-t-name {
+    font-size: 0.8rem;
+    gap: 2px 6px;
   }
-  .zm-table td::before {
-    content: attr(data-label);
-    display: block;
-    font-family: var(--font-archivo), sans-serif;
-    font-size: 0.75rem;
-    color: var(--zm-dim);
-    text-transform: lowercase;
-    margin-bottom: 2px;
+  .zm-t-name em,
+  .zm-metatable th em {
+    font-size: 0.66rem;
+  }
+  /* the meta comparison keeps its tier header row, as three columns */
+  .zm-metatable thead tr {
+    border-bottom-color: var(--zm-line);
+    padding-top: 0;
+  }
+  .zm-metatable thead th:first-child {
+    display: none;
+  }
+  .zm-metatable thead th:not(:first-child) {
+    font-size: 0.95rem;
   }
   .zm-metatable tbody th {
-    width: 100%;
+    width: auto;
     color: var(--zm-text);
+    font-size: 0.85rem;
   }
-  .zm-metatable td {
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    gap: 10px;
+}
+
+/* three tiers stay side by side down to phone widths */
+.zm-panels.zm-tiergrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .zm-tiergrid .zm-panel {
+    padding: 28px 18px;
   }
-  .zm-metatable td::before {
-    margin: 0;
-    padding-top: 2px;
+  .zm-tiergrid .zm-name {
+    font-size: 1.4rem;
+  }
+  .zm-tiergrid .zm-amt {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 760px) {
+  .zm-tiergrid .zm-panel {
+    padding: 18px 9px;
+  }
+  .zm-tier-top {
+    gap: 4px 8px;
+    margin-bottom: 12px;
+  }
+  .zm-tiergrid .zm-panel .zm-n {
+    font-size: 0.7rem;
+  }
+  .zm-tiergrid .zm-pop,
+  .zm-tiergrid .zm-cap-flag {
+    font-size: 0.64rem;
+    line-height: 1.3;
+  }
+  .zm-tiergrid .zm-name {
+    font-size: 1.1rem;
+  }
+  .zm-tiergrid .zm-note {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+  .zm-tiergrid .zm-amt {
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    margin-top: 14px;
+  }
+  .zm-tiergrid .zm-amt small {
+    font-size: 0.66rem;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .zm-tiergrid ul {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .zm-tiergrid li {
+    font-size: 0.74rem;
+    line-height: 1.4;
+    padding-left: 9px;
+  }
+  .zm-tiergrid li::before {
+    width: 5px;
+  }
+  .zm-tiergrid .zm-start {
+    margin-top: 18px;
+    padding-top: 12px;
+    font-size: 0.72rem;
+    align-items: flex-end;
+    gap: 6px;
   }
 }
