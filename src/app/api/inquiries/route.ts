@@ -84,7 +84,7 @@ export async function POST(request: Request) {
         <p><strong>Location:</strong> ${[inquiry.city, inquiry.country].filter(Boolean).join(", ") || "Not provided"}</p>
         <p><strong>Business:</strong> ${inquiry.business_name || "Not provided"}</p>
         <p><strong>Website / social:</strong> ${inquiry.website_or_social || "Not provided"}</p>
-        <p><strong>Package interest:</strong> ${inquiry.package || "Not specified"}</p>
+        <p><strong>Tier interest:</strong> ${inquiry.package || "Not specified"}</p>
         <p><strong>Current ad spend:</strong> ${inquiry.ad_spend || "Not provided"}</p>
         <p><strong>Message:</strong> ${inquiry.what_they_sell || "None"}</p>
       `,

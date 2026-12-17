@@ -30,16 +30,19 @@ export default function Footer() {
             <h4>services</h4>
             <ul>
               <li>
-                <Link href="/services#paid">paid social</Link>
+                <Link href="/services#paid">meta paid advertising</Link>
               </li>
               <li>
-                <Link href="/services#social">social &amp; content</Link>
+                <Link href="/services#social">social media management</Link>
               </li>
               <li>
                 <Link href="/clipping">clipping</Link>
               </li>
               <li>
-                <Link href="/services#build">websites &amp; shopify</Link>
+                <Link href="/services#shopify">shopify stores</Link>
+              </li>
+              <li>
+                <Link href="/services#website">websites</Link>
               </li>
               <li>
                 <Link href="/services#brand">branding</Link>
@@ -53,6 +56,9 @@ export default function Footer() {
           <div>
             <h4>company</h4>
             <ul>
+              <li>
+                <Link href="/pricing">pricing</Link>
+              </li>
               <li>
                 <Link href="/work">case studies</Link>
               </li>

@@ -24,7 +24,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: `${SITE.name} | ${SITE.tagline}`,
   description:
-    "Zafaye Media is a digital marketing agency running paid social, organic content, clipping campaigns, websites and Shopify builds, and branding for businesses in Pakistan and the US.",
+    "Zafaye Media is a digital marketing agency running Meta paid advertising, social media management, clipping campaigns, LeadBridge lead handling, branding, Shopify stores and websites for businesses in Pakistan and the US.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

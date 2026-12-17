@@ -3,10 +3,11 @@
 import { useState, type FormEvent } from "react";
 
 const SERVICE_OPTIONS = [
-  "paid social",
-  "social & content",
+  "meta paid advertising",
+  "social media management",
   "clipping",
-  "websites & shopify",
+  "shopify store",
+  "website",
   "branding",
   "leadbridge",
 ];

@@ -8,7 +8,7 @@
 html {
   /* The hero/CTA glow and the marquee track are both deliberately wider
      than the viewport (centered glow, looping strip). Both html and body
-     need overflow-x:hidden — the root scrolling box can still pick up
+     need overflow-x:hidden, the root scrolling box can still pick up
      horizontal overflow from a descendant even when only body clips it. */
   overflow-x: hidden;
 }
@@ -534,7 +534,7 @@ a.zm-cap:hover .zm-go {
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
-/* Direct child only — CountUpResult wraps an animating value in its own
+/* Direct child only, CountUpResult wraps an animating value in its own
    <span> nested inside the <b>, and a plain descendant selector here was
    also matching that inner span, silently shrinking and greying out any
    stat that animates (e.g. "8.4x") while leaving static ones ("PKR
@@ -1317,7 +1317,7 @@ a.zm-cap:hover .zm-go {
 
 /* ==========================================================================
    Additions for Steps 3-4 (services / work / reviews / contact / terms /
-   clipping / clippers) — same zm- system, ported from the remaining
+   clipping / clippers), same zm- system, ported from the remaining
    design-reference files.
    ========================================================================== */
 
@@ -1514,7 +1514,7 @@ a.zm-cap:hover .zm-go {
   font-variant-numeric: tabular-nums;
   color: var(--zm-orange);
 }
-/* Direct child only — see the note on .zm-w-res > span above. */
+/* Direct child only, see the note on .zm-w-res > span above. */
 .zm-metric > span {
   color: var(--zm-dim);
   font-size: 0.82rem;
@@ -1576,11 +1576,11 @@ a.zm-cap:hover .zm-go {
 }
 /* ROAS-style multiplier results (8.4x, 7x) get the same size as the
    featured metric, since they're the same "result we achieved" type of
-   number as everything else on the page — not a smaller, secondary one. */
+   number as everything else on the page, not a smaller, secondary one. */
 .zm-card .zm-res.zm-lead b {
   font-size: 2.6rem;
 }
-/* Direct child only — see the note on .zm-w-res > span above. */
+/* Direct child only, see the note on .zm-w-res > span above. */
 .zm-card .zm-res > span {
   color: var(--zm-dim);
   font-size: 0.78rem;
@@ -1753,7 +1753,7 @@ a.zm-cap:hover .zm-go {
   transform: none;
 }
 
-/* Card-grid stagger — any grid item fades and rises, 70ms apart in DOM
+/* Card-grid stagger, any grid item fades and rises, 70ms apart in DOM
    order. Cap rows ("what we do") are excluded on purpose: they only get
    the hover hairline below, not a scroll entrance. */
 .zm-tier,
@@ -1863,7 +1863,7 @@ a.zm-cap:hover .zm-go {
   transform: scaleX(1);
 }
 
-/* Hero glow drift — barely perceptible, always on (not scroll-triggered) */
+/* Hero glow drift, barely perceptible, always on (not scroll-triggered) */
 .zm-glow {
   animation: zm-glow-drift 20s ease-in-out infinite alternate;
 }
@@ -1876,7 +1876,7 @@ a.zm-cap:hover .zm-go {
   }
 }
 
-/* Grain overlay — black grounds only. A blend mode does the section-aware
+/* Grain overlay, black grounds only. A blend mode does the section-aware
    work for us: at 3.5% opacity, "overlay" blended against the near-white
    mist ground is imperceptible, while against black it reads as texture.
    Pure CSS + an inline SVG filter, no image request. */
@@ -1921,5 +1921,500 @@ body::before {
   }
   .zm-glow {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Services and pricing (effective 20 December 2026)
+   ========================================================================== */
+
+.zm-phead-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 40px;
+}
+.zm-phead-links a {
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.8125rem;
+  color: var(--zm-muted);
+  border-bottom: 1px solid var(--zm-line);
+  padding-bottom: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.zm-phead-links a:hover {
+  color: var(--zm-orange);
+  border-color: var(--zm-orange);
+}
+.zm-phead-actions {
+  margin-top: 36px;
+}
+.zm-phead-actions .zm-btn {
+  margin-top: 0;
+}
+
+.zm-svc-head {
+  margin-bottom: 44px;
+}
+.zm-svc-more {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 18px;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.8125rem;
+}
+
+/* complimentary start: the most prominent block in each service section.
+   Blue appears as a soft glow and a thin border only (owner request). */
+.zm-comp {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(10, 108, 241, 0.45);
+  background: var(--zm-raise);
+  padding: 34px;
+  margin-bottom: 34px;
+}
+.zm-comp-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -40% -10% auto auto;
+  width: 70%;
+  height: 180%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(10, 108, 241, 0.16) 0%, rgba(10, 46, 155, 0.06) 40%, transparent 70%);
+}
+.zm-comp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 26px;
+}
+.zm-comp-head p {
+  margin: 0;
+  color: var(--zm-muted);
+  font-size: 0.9rem;
+}
+.zm-comp-pill {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zm-text);
+  border: 1px solid rgba(10, 108, 241, 0.6);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.zm-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--zm-line-soft);
+  border: 1px solid var(--zm-line-soft);
+}
+.zm-comp-one {
+  grid-template-columns: 1fr;
+}
+.zm-comp-opt {
+  background: rgba(0, 0, 0, 0.55);
+  padding: 26px 28px;
+}
+.zm-comp-opt h3 {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  margin: 0;
+  color: var(--zm-text);
+}
+.zm-comp-aud {
+  display: block;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.8125rem;
+  color: var(--zm-text);
+  margin-top: 10px;
+}
+.zm-comp-opt p {
+  color: var(--zm-muted);
+  font-size: 1rem;
+  margin: 8px 0 0;
+  max-width: 62ch;
+}
+.zm-comp .zm-btn {
+  margin-top: 26px;
+}
+
+/* tier cards */
+.zm-tiergrid .zm-panel {
+  padding: 36px 30px;
+}
+.zm-tier-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-bottom: 20px;
+}
+.zm-tier-top .zm-n {
+  margin-bottom: 0;
+}
+.zm-pop,
+.zm-cap-flag,
+.zm-t-name em,
+.zm-metatable th em {
+  font-family: var(--font-archivo), sans-serif;
+  font-style: normal;
+  font-size: 0.75rem;
+  text-transform: lowercase;
+}
+.zm-pop {
+  color: var(--zm-orange);
+}
+.zm-cap-flag {
+  color: var(--zm-muted);
+}
+.zm-tiergrid .zm-note {
+  margin-top: 12px;
+  font-size: 0.94rem;
+}
+.zm-tiergrid .zm-amt {
+  font-variant-numeric: tabular-nums;
+}
+.zm-tiergrid li {
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+/* notes and downloads under each service */
+.zm-svc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  margin-top: 34px;
+}
+.zm-svc-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 70ch;
+}
+.zm-svc-notes li,
+.zm-table-note {
+  color: var(--zm-dim);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.zm-table-note {
+  margin: 18px 0 0;
+  max-width: 80ch;
+}
+.zm-btn.zm-pdf {
+  margin-top: 0;
+}
+
+/* tables: pricing at a glance and the meta comparison */
+.zm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.zm-table th,
+.zm-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--zm-line-soft);
+}
+.zm-table thead th {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--zm-dim);
+  text-transform: lowercase;
+  border-bottom-color: var(--zm-line);
+}
+.zm-table tbody th {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  color: var(--zm-text);
+  text-transform: lowercase;
+}
+.zm-table tbody th a {
+  transition: color 0.2s;
+}
+.zm-table tbody th a:hover {
+  color: var(--zm-orange);
+}
+.zm-table small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  color: var(--zm-dim);
+  text-transform: none;
+}
+.zm-table td {
+  color: var(--zm-muted);
+  font-size: 0.92rem;
+}
+.zm-glance td b {
+  display: block;
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 300;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--zm-text);
+  margin-top: 2px;
+}
+.zm-t-name {
+  font-family: var(--font-archivo), sans-serif;
+  text-transform: lowercase;
+  color: var(--zm-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.zm-t-name em,
+.zm-metatable th em {
+  color: var(--zm-orange);
+}
+.zm-metatable th em {
+  display: block;
+  margin-top: 4px;
+}
+.zm-compare {
+  margin-top: 34px;
+}
+.zm-compare h4,
+.zm-svc-h {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--zm-dim);
+  text-transform: lowercase;
+  margin: 0 0 14px;
+}
+.zm-metatable tbody th {
+  font-size: 0.9rem;
+  color: var(--zm-muted);
+  width: 28%;
+}
+.zm-metatable thead th:not(:first-child) {
+  color: var(--zm-text);
+  font-size: 1rem;
+}
+.zm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* custom and key terms */
+.zm-custom .zm-panel .zm-amt {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+.zm-terms-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--zm-line-soft);
+}
+.zm-terms-list li {
+  color: var(--zm-muted);
+  font-size: 1rem;
+  padding: 18px 0 18px 22px;
+  border-bottom: 1px solid var(--zm-line-soft);
+  position: relative;
+  max-width: 90ch;
+}
+.zm-terms-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.55em;
+  width: 9px;
+  height: 1px;
+  background: var(--zm-dim);
+}
+
+/* services page: what we deliver and who it is for */
+.zm-svc-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+  margin-bottom: 44px;
+}
+.zm-std,
+.zm-process,
+.zm-who-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--zm-line-soft);
+}
+.zm-std li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--zm-line-soft);
+}
+.zm-std .zm-n {
+  color: var(--zm-dim);
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.8rem;
+  padding-top: 4px;
+}
+.zm-std h4 {
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  margin: 0;
+  color: var(--zm-text);
+}
+.zm-std p {
+  color: var(--zm-muted);
+  font-size: 1rem;
+  margin: 6px 0 0;
+}
+.zm-process {
+  counter-reset: zm-step;
+}
+.zm-process li {
+  counter-increment: zm-step;
+  color: var(--zm-muted);
+  font-size: 0.95rem;
+  padding: 12px 0 12px 56px;
+  border-bottom: 1px solid var(--zm-line-soft);
+  position: relative;
+}
+.zm-process li::before {
+  content: counter(zm-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  color: var(--zm-dim);
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.8rem;
+  padding-top: 2px;
+}
+.zm-who-list li {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--zm-line-soft);
+}
+.zm-who-list b {
+  display: block;
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  color: var(--zm-text);
+}
+.zm-who-list span {
+  display: block;
+  color: var(--zm-muted);
+  font-size: 1rem;
+  margin-top: 4px;
+}
+.zm-choose {
+  color: var(--zm-muted);
+  font-size: 0.95rem;
+  margin: 20px 0 0;
+}
+.zm-svc-clip {
+  margin-top: 24px;
+  grid-template-columns: 30px 1fr auto;
+  padding: 22px 0;
+}
+.zm-svc-price {
+  margin-top: 28px;
+}
+
+@media (max-width: 1000px) {
+  .zm-svc-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 760px) {
+  .zm-comp {
+    padding: 24px 20px;
+  }
+  .zm-comp-grid {
+    grid-template-columns: 1fr;
+  }
+  .zm-comp-opt {
+    padding: 22px 20px;
+  }
+  .zm-comp .zm-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .zm-tiergrid .zm-panel {
+    padding: 30px 22px;
+  }
+
+  /* tables become stacked blocks, one per row */
+  .zm-table,
+  .zm-table tbody,
+  .zm-table tr,
+  .zm-table th,
+  .zm-table td {
+    display: block;
+    width: 100%;
+  }
+  .zm-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .zm-table tr {
+    border-bottom: 1px solid var(--zm-line);
+    padding: 14px 0;
+  }
+  .zm-table th,
+  .zm-table td {
+    border: 0;
+    padding: 6px 0;
+  }
+  .zm-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-archivo), sans-serif;
+    font-size: 0.75rem;
+    color: var(--zm-dim);
+    text-transform: lowercase;
+    margin-bottom: 2px;
+  }
+  .zm-metatable tbody th {
+    width: 100%;
+    color: var(--zm-text);
+  }
+  .zm-metatable td {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+  }
+  .zm-metatable td::before {
+    margin: 0;
+    padding-top: 2px;
   }
 }

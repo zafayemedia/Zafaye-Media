@@ -1,32 +1,20 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { TIER_OPTION_GROUPS } from "@/lib/services-data";
 
 const SERVICE_OPTIONS = [
-  "paid social",
-  "social & content",
+  "meta paid advertising",
+  "social media management",
   "clipping campaign",
-  "website or shopify build",
-  "branding",
   "leadbridge lead handling",
+  "branding",
+  "shopify store creation",
+  "website",
+  "paid ads and social media, combined",
   "not sure, recommend something",
 ];
 
-const PACKAGE_OPTIONS = [
-  { value: "", label: "no preference" },
-  { value: "trial", label: "trial" },
-  { value: "essential", label: "essential" },
-  { value: "advanced", label: "advanced" },
-  { value: "dominate", label: "dominate" },
-  { value: "presence", label: "presence" },
-  { value: "growth", label: "growth" },
-  { value: "authority", label: "authority" },
-  { value: "branding", label: "branding" },
-  { value: "branding-extended", label: "branding, extended" },
-  { value: "website", label: "website / shopify" },
-  { value: "leadbridge", label: "leadbridge" },
-  { value: "custom", label: "custom" },
-];
 
 const SPEND_OPTIONS = [
   "not running ads yet",
@@ -48,7 +36,7 @@ export default function InquiryForm({ defaultPackage = "" }: { defaultPackage?: 
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    // Honeypot — real visitors never fill this hidden field.
+    // Honeypot, real visitors never fill this hidden field.
     if (String(data.get("website") || "")) {
       setStatus("done");
       form.reset();
@@ -108,7 +96,7 @@ export default function InquiryForm({ defaultPackage = "" }: { defaultPackage?: 
 
   return (
     <form onSubmit={handleSubmit} className="zm-form">
-      {/* Honeypot — hidden from real visitors, bots tend to fill it in. */}
+      {/* Honeypot, hidden from real visitors, bots tend to fill it in. */}
       <div className="sr-only" aria-hidden="true">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
@@ -167,12 +155,17 @@ export default function InquiryForm({ defaultPackage = "" }: { defaultPackage?: 
         </select>
       </div>
       <div className="zm-field">
-        <label htmlFor="f-package">package, if you have one in mind</label>
+        <label htmlFor="f-package">tier, if you have one in mind</label>
         <select id="f-package" name="package" defaultValue={defaultPackage}>
-          {PACKAGE_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
+          <option value="">no preference</option>
+          {TIER_OPTION_GROUPS.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.options.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </div>

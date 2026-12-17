@@ -28,7 +28,7 @@ export default async function ContactPage({
           <Lines as="h1" className="zm-disp zm-h-xl" lines={["got a brief?", "let's talk."]} />
           <p className="zm-body">
             Send what you sell and what you are spending now. You get a written plan and a
-            recommended package back, whether or not you end up working with us.
+            recommended tier back, whether or not you end up working with us.
           </p>
         </div>
       </section>

@@ -5,11 +5,11 @@ import Lines from "@/components/motion/Lines";
 import CountUpResult from "@/components/motion/CountUpResult";
 import { SITE } from "@/lib/constants";
 import { CASE_STUDIES, MARQUEE_ONLY_NAMES } from "@/lib/portfolio-data";
-import { META_ADS_TIERS, SOCIAL_TIERS, BRANDING_TIER, LEADBRIDGE } from "@/lib/services-data";
+import { SERVICES } from "@/lib/services-data";
 
 export const metadata: Metadata = {
   title: `${SITE.name} | Digital Marketing Agency, Pakistan & US`,
-  description: `${SITE.tagline}. Paid social, organic content, clipping campaigns, websites and Shopify builds, and branding for businesses in Pakistan and the US.`,
+  description: `${SITE.tagline}. Meta paid advertising, social media management, clipping, LeadBridge lead handling, branding, Shopify stores and websites for businesses in Pakistan and the US.`,
 };
 
 // Without this, Next.js prerenders the homepage once at build time and the
@@ -17,24 +17,25 @@ export const metadata: Metadata = {
 export const revalidate = 30;
 
 const SERVICE_WORDS = [
-  "paid social",
-  "social & content",
+  "meta paid advertising",
+  "social media management",
   "clipping",
-  "websites & shopify",
-  "branding",
   "leadbridge",
+  "branding",
+  "shopify stores",
+  "websites",
 ];
 
 const CAPABILITIES = [
   {
     n: "01",
-    name: "paid social",
-    tags: ["meta ads", "campaign structure", "creative testing", "retargeting"],
+    name: "meta paid advertising",
+    tags: ["campaign structure", "creative testing", "retargeting"],
     href: "/services#paid",
   },
   {
     n: "02",
-    name: "social & content",
+    name: "social media management",
     tags: ["grid strategy", "short form", "community", "growth"],
     href: "/services#social",
   },
@@ -48,7 +49,7 @@ const CAPABILITIES = [
     n: "04",
     name: "websites & shopify",
     tags: ["store builds", "landing pages", "tracking", "checkout fixes"],
-    href: "/services#build",
+    href: "/services#shopify",
   },
   {
     n: "05",
@@ -66,7 +67,7 @@ const CAPABILITIES = [
 
 // Four case studies pulled straight from the verified portfolio data,
 // chosen for the widest spread of result types (ROAS, cost per lead, order
-// growth, full-service). Nothing here is invented — see /lib/portfolio-data.
+// growth, full-service). Nothing here is invented, see /lib/portfolio-data.
 const FEATURED_CLIENTS = ["MyLight.pk", "ZAZ Real Estate", "Nakhlistan PK", "Zafaye CLO"];
 const FEATURED_CATEGORIES: Record<string, string> = {
   "MyLight.pk": "paid social",
@@ -102,9 +103,10 @@ const PROCESS_STEPS = [
 ];
 
 export default function Home() {
-  const trial = META_ADS_TIERS[0];
-  const essential = META_ADS_TIERS[1];
-  const presence = SOCIAL_TIERS[0];
+  const monthly = SERVICES.filter((s) => s.billing === "monthly");
+  const oneTime = SERVICES.filter((s) => s.billing === "one-time");
+  const from = (list: typeof SERVICES) =>
+    Math.min(...list.map((s) => Number(s.tiers[0].price.replace(/\D/g, "")))).toLocaleString("en-US");
 
   return (
     <div className="zm-page">
@@ -174,8 +176,8 @@ export default function Home() {
               <div>
                 <h3>range</h3>
                 <p>
-                  Paid social, organic content and clipping, web builds and brand systems handled
-                  by the same team.
+                  Meta paid advertising, social media management, clipping, lead handling, branding,
+                  stores and websites handled by the same team.
                 </p>
               </div>
             </div>
@@ -275,7 +277,7 @@ export default function Home() {
           </div>
           <Lines
             className="zm-disp zm-h-lg"
-            lines={["three ways in.", "no setup fees."]}
+            lines={["every service begins", "with a complimentary first step."]}
             as="p"
           />
           <div style={{ marginBottom: "56px" }} />
@@ -283,23 +285,21 @@ export default function Home() {
           <div className="zm-tiers">
             <div className="zm-tier zm-feature">
               <span className="zm-n">01</span>
-              <div className="zm-name">trial</div>
+              <div className="zm-name">complimentary start</div>
               <div className="zm-amt">
-                {trial.price.toLowerCase()}
-                <small>{trial.priceNote}</small>
+                no fee
+                <small>no commitment</small>
               </div>
               <p className="zm-note">
-                One live campaign so you can see how we work before committing to anything longer.
+                Which one applies depends on where your brand is today.
               </p>
               <ul>
-                <li>1 campaign</li>
-                <li>up to 4 ad creatives</li>
-                <li>pixel and account setup</li>
-                <li>weekly reporting</li>
+                {SERVICES.map((s) => (
+                  <li key={s.id}>{s.complimentary.map((c) => c.title).join(" or ")}</li>
+                ))}
               </ul>
-              <span className="zm-flag">start here</span>
-              <Link href="/contact?package=trial" className="zm-start">
-                start<span>&#8594;</span>
+              <Link href="/contact" className="zm-start">
+                start here<span>&#8594;</span>
               </Link>
             </div>
 
@@ -307,43 +307,39 @@ export default function Home() {
               <span className="zm-n">02</span>
               <div className="zm-name">monthly</div>
               <div className="zm-amt">
-                from {essential.price.toLowerCase()}
+                from pkr {from(monthly)}
                 <small>per month</small>
               </div>
-              <p className="zm-note">
-                Ongoing management across one or more disciplines, scaled to the size of the
-                account.
-              </p>
+              <p className="zm-note">Billed monthly in advance. Ad spend is paid by you directly to Meta.</p>
               <ul>
-                <li>paid social from {essential.price.replace("PKR ", "").toLowerCase()}</li>
-                <li>social &amp; content from {presence.price.replace("PKR ", "").toLowerCase()}</li>
-                <li>branding from {BRANDING_TIER.price.replace("PKR ", "").toLowerCase()}</li>
-                <li>leadbridge add-on {LEADBRIDGE.price.replace("PKR ", "").toLowerCase()}</li>
+                {monthly.map((s) => (
+                  <li key={s.id}>
+                    {s.name} from {s.tiers[0].price.replace("PKR ", "")}
+                  </li>
+                ))}
               </ul>
-              <Link href="/services" className="zm-start">
+              <Link href="/pricing" className="zm-start">
                 compare tiers<span>&#8594;</span>
               </Link>
             </div>
 
             <div className="zm-tier">
               <span className="zm-n">03</span>
-              <div className="zm-name">custom</div>
+              <div className="zm-name">one-time</div>
               <div className="zm-amt">
-                scoped
-                <small>priced to the brief</small>
+                from pkr {from(oneTime)}
+                <small>one-time project</small>
               </div>
-              <p className="zm-note">
-                Paid, organic and build work combined for brands that need the whole thing
-                handled.
-              </p>
+              <p className="zm-note">Paid 50 percent to begin and 50 percent on delivery.</p>
               <ul>
-                <li>multi-service retainer</li>
-                <li>website or store included</li>
-                <li>dedicated account lead</li>
-                <li>quarterly planning</li>
+                {oneTime.map((s) => (
+                  <li key={s.id}>
+                    {s.name} from {s.tiers[0].price.replace("PKR ", "")}
+                  </li>
+                ))}
               </ul>
-              <Link href="/contact?package=custom" className="zm-start">
-                talk to us<span>&#8594;</span>
+              <Link href="/pricing" className="zm-start">
+                compare tiers<span>&#8594;</span>
               </Link>
             </div>
           </div>
