@@ -40,7 +40,6 @@ export const TERMS_SECTIONS: TermsSection[] = [
       "Monthly services are billed monthly in advance, on the date specified in the Client's signed Service Agreement.",
       "One-time projects are paid 50 percent to begin and 50 percent before launch or on delivery of the final files. The upfront payment on a one-time project is non-refundable once work begins.",
       "Fees are quoted in PKR and are effective from 20 December 2026.",
-      "All payments made to the Agency are non-refundable, regardless of the outcome or performance of services rendered.",
       "Ad spend, domains, hosting, themes, apps and other third-party fees are separate from the Agency's service fee and are paid by the Client directly.",
       "The Agency reserves the right to revise its pricing and tier structure at any time. Such revisions apply to new engagements immediately, and to existing clients only upon renewal or as otherwise specified in their signed Service Agreement.",
     ],
