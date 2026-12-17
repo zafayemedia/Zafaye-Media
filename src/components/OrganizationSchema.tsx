@@ -1,11 +1,9 @@
 import { SITE, whatsappLink } from "@/lib/constants";
 
 // Rendered once in the root layout, so it's present on every page.
-// SITE_URL isn't known yet (no production domain is configured anywhere in
-// this project) — set NEXT_PUBLIC_SITE_URL once the domain is live and the
-// url/logo fields below resolve to real absolute addresses instead of
-// relative paths.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "";
+// Google needs absolute addresses for url and logo, so the live domain is the
+// fallback when NEXT_PUBLIC_SITE_URL is not set.
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://zafayemedia.com").replace(/\/$/, "");
 
 export default function OrganizationSchema() {
   const json = {
@@ -13,7 +11,7 @@ export default function OrganizationSchema() {
     "@type": "Organization",
     name: SITE.legalName,
     alternateName: SITE.name,
-    ...(SITE_URL ? { url: SITE_URL } : {}),
+    url: SITE_URL,
     logo: `${SITE_URL}/logo-avatar.png`,
     email: SITE.email,
     telephone: `+${SITE.whatsappNumber}`,
