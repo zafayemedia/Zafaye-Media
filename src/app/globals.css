@@ -219,10 +219,12 @@ a.zm-focus,
 }
 .zm-hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 150px 0 44px;
+  /* content sits in the middle of the space below the fixed nav */
+  justify-content: center;
+  padding: 120px 0 64px;
   position: relative;
 }
 .zm-hero-meta {
@@ -1290,6 +1292,8 @@ a.zm-cap:hover .zm-go {
   }
   .zm-hero {
     min-height: 88vh;
+    min-height: 88svh;
+    padding: 104px 0 56px;
   }
   .zm-p5,
   .zm-p4 {
