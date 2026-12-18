@@ -112,7 +112,8 @@ export default function Home() {
     <div className="zm-page">
       {/* Hero */}
       <section className="zm-hero">
-        <div className="zm-glow" aria-hidden="true" />
+        <div className="zm-glow--top" aria-hidden="true" />
+        <div className="zm-glow--echo" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-hero-meta">
             <span>digital marketing agency</span>
@@ -392,7 +393,7 @@ export default function Home() {
 
       {/* 07 say hello */}
       <section className="zm-cta">
-        <div className="zm-glow" aria-hidden="true" style={{ top: "50%" }} />
+        <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">07</span>

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <div className="zm-page">
       <section className="zm-phead">
-        <div className="zm-glow" aria-hidden="true" />
+        <div className="zm-glow--top" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-meta">
             <span>privacy policy</span>
@@ -52,6 +52,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="zm-cta">
+        <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">02</span>

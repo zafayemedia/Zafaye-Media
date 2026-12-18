@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <div className="zm-page">
       <section className="zm-phead">
-        <div className="zm-glow" aria-hidden="true" />
+        <div className="zm-glow--top" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-meta">
             <span>terms &amp; conditions</span>
@@ -52,6 +52,7 @@ export default function TermsPage() {
       </section>
 
       <section className="zm-cta">
+        <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">02</span>

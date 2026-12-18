@@ -16,7 +16,7 @@ export default function ClippingPage() {
   return (
     <div className="zm-page">
       <section className="zm-hero">
-        <div className="zm-glow" aria-hidden="true" />
+        <div className="zm-glow--top" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-hero-meta">
             <span>clipping for brands</span>
@@ -300,7 +300,7 @@ export default function ClippingPage() {
       </section>
 
       <section className="zm-cta">
-        <div className="zm-glow" aria-hidden="true" style={{ top: "50%" }} />
+        <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">07</span>

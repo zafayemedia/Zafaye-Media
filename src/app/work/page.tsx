@@ -21,7 +21,8 @@ export default function WorkPage() {
   return (
     <div className="zm-page">
       <section className="zm-phead">
-        <div className="zm-glow" aria-hidden="true" />
+        <div className="zm-glow--top" aria-hidden="true" />
+        <div className="zm-glow--echo" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-meta">
             <span>selected work</span>
@@ -126,7 +127,7 @@ export default function WorkPage() {
       </section>
 
       <section className="zm-cta">
-        <div className="zm-glow" aria-hidden="true" style={{ top: "50%" }} />
+        <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">04</span>

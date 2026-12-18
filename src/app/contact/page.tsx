@@ -19,7 +19,7 @@ export default async function ContactPage({
   return (
     <div className="zm-page">
       <section className="zm-phead">
-        <div className="zm-glow" aria-hidden="true" />
+        <div className="zm-glow--top" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-meta">
             <span>contact</span>
