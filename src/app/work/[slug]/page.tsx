@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <span className="zm-mark-num">01</span>
             <h2>results</h2>
           </div>
-          <dl className="zm-cs-results">
+          <dl className={`zm-cs-results${study.results.length === 6 ? " zm-cs-results-pairs" : ""}`}>
             {study.results.map((figure) => (
               <div key={figure.label}>
                 <dt>{figure.label}</dt>

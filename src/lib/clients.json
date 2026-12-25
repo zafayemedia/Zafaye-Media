@@ -61,23 +61,31 @@
         ],
         "results": [
           {
+            "value": "6.7x",
+            "label": "return on ad spend, best campaign"
+          },
+          {
             "value": "5.6x",
-            "label": "return on ad spend"
+            "label": "return on ad spend, all campaigns"
           },
           {
-            "value": "PKR 9.5M",
-            "label": "in tracked sales"
-          },
-          {
-            "value": "2,966",
-            "label": "website purchases"
+            "value": "PKR 447",
+            "label": "per purchase, best campaign"
           },
           {
             "value": "PKR 573",
-            "label": "per purchase"
+            "label": "per purchase, all campaigns"
+          },
+          {
+            "value": "PKR 9.5M",
+            "label": "in tracked sales, all campaigns"
+          },
+          {
+            "value": "2,966",
+            "label": "website purchases, all campaigns"
           }
         ],
-        "resultsNote": "These are the totals across all our MyLight.pk campaigns.",
+        "resultsNote": "The best campaign is our lookalike and retargeting campaign, the first row in the proof below.",
         "statics": [
           {
             "label": "static 01",
@@ -213,7 +221,7 @@
           "width": 1821,
           "height": 469,
           "alt": "Meta Ads Manager for MyLight.pk, showing four campaigns with 606, 73, 2,084 and 97 website purchases and a results ROAS of 6.71, 6.57, 6.10 and 6.05",
-          "caption": "Four of our winning campaigns. The results above cover all campaigns, so they differ from this screenshot. Account details are hidden."
+          "caption": "Four of our winning campaigns. The all campaigns figures above cover more than these four, so they differ from this screenshot. Account details are hidden."
         },
         "quote": {
           "text": "I had Zafaye Media run Meta ads for my brand, and honestly I really liked their service. The results were very good too, with a clear difference in both sales and reach. What I liked most is that Zakria is very cooperative, explains everything in detail and does the work with full responsibility. If anyone needs a marketing team that really delivers results, I would definitely recommend Zafaye Media.",

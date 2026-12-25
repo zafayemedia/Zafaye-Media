@@ -2871,6 +2871,14 @@ button.zm-tile {
   background: var(--zm-line-soft);
   border: 1px solid var(--zm-line-soft);
 }
+/* Six figures: three columns, each a pair stacked top to bottom */
+@media (min-width: 901px) {
+  .zm-cs-results-pairs {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+  }
+}
 .zm-cs-results > div {
   padding: 38px 28px;
   background: var(--zm-black);
