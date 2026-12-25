@@ -11,12 +11,12 @@
       "label": "brands in 2026"
     },
     {
-      "value": "6.2x",
-      "label": "ROAS on MyLight.pk's winning campaigns"
+      "value": "5.6x",
+      "label": "ROAS on MyLight.pk"
     },
     {
-      "value": "2,860",
-      "label": "purchases from MyLight.pk's winning campaigns"
+      "value": "2,966",
+      "label": "purchases tracked for MyLight.pk"
     }
   ],
   "clients": [
@@ -26,8 +26,8 @@
         "paid social"
       ],
       "card": {
-        "value": "6.2x",
-        "label": "return on ad spend, winning campaigns"
+        "value": "5.6x",
+        "label": "return on ad spend"
       },
       "caseStudy": {
         "slug": "mylight",
@@ -55,29 +55,29 @@
             "value": "24 April 2026 to present"
           },
           {
-            "label": "ad spend, winning campaigns",
-            "value": "PKR 1.35M"
+            "label": "ad spend",
+            "value": "PKR 1.7M"
           }
         ],
         "results": [
           {
-            "value": "6.2x",
+            "value": "5.6x",
             "label": "return on ad spend"
           },
           {
-            "value": "PKR 8.4M",
+            "value": "PKR 9.5M",
             "label": "in tracked sales"
           },
           {
-            "value": "2,860",
+            "value": "2,966",
             "label": "website purchases"
           },
           {
-            "value": "PKR 474",
+            "value": "PKR 573",
             "label": "per purchase"
           }
         ],
-        "resultsNote": "These are the results of our four winning campaigns. Other campaigns also brought in sales and are not counted here.",
+        "resultsNote": "These are the totals across all our MyLight.pk campaigns.",
         "statics": [
           {
             "label": "static 01",
@@ -213,7 +213,7 @@
           "width": 1821,
           "height": 469,
           "alt": "Meta Ads Manager for MyLight.pk, showing four campaigns with 606, 73, 2,084 and 97 website purchases and a results ROAS of 6.71, 6.57, 6.10 and 6.05",
-          "caption": "Our four winning campaigns. Added together, they give the results above. Account details are hidden."
+          "caption": "Four of our winning campaigns. The results above cover all campaigns, so they differ from this screenshot. Account details are hidden."
         },
         "quote": {
           "text": "I had Zafaye Media run Meta ads for my brand, and honestly I really liked their service. The results were very good too, with a clear difference in both sales and reach. What I liked most is that Zakria is very cooperative, explains everything in detail and does the work with full responsibility. If anyone needs a marketing team that really delivers results, I would definitely recommend Zafaye Media.",

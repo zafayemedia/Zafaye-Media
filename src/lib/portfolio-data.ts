@@ -12,10 +12,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "MyLight.pk",
     category: "Ladies' bags, Pakistan",
     // Keep these in line with the case study in clients.json.
-    stat: "6.2x",
-    statLabel: "Return on ad spend, winning campaigns",
+    stat: "5.6x",
+    statLabel: "Return on ad spend",
     summary:
-      "Scaled from 2-3 orders a day to 15-20 orders a day on Meta ads. Our four winning campaigns returned 6.2x on ad spend.",
+      "Scaled from 2-3 orders a day to 15-20 orders a day on Meta ads, at a return on ad spend of 5.6x.",
   },
   {
     client: "Thaheem Farms",
