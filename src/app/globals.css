@@ -2711,6 +2711,16 @@ body::before {
   line-height: 1.25;
   text-transform: lowercase;
 }
+.zm-pc-live .zm-pc-foot {
+  padding-top: 26px;
+}
+.zm-pc-logo {
+  width: 116px;
+  height: auto;
+}
+.zm-pg .zm-pc-logo {
+  width: 96px;
+}
 .zm-pc-go {
   transition: transform 0.3s ease;
 }
@@ -3003,6 +3013,9 @@ button.zm-tile {
   }
   .zm-pg .zm-pc-who {
     font-size: 1.05rem;
+  }
+  .zm-pg .zm-pc-logo {
+    width: 84px;
   }
   .zm-tile {
     width: 220px;
