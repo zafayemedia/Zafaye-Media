@@ -4,7 +4,7 @@ import FeaturedReviews from "@/components/FeaturedReviews";
 import Lines from "@/components/motion/Lines";
 import CountUpResult from "@/components/motion/CountUpResult";
 import { SITE } from "@/lib/constants";
-import { CASE_STUDIES, MARQUEE_ONLY_NAMES } from "@/lib/portfolio-data";
+import { CASE_STUDIES } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
 
 export const metadata: Metadata = {
@@ -65,24 +65,17 @@ const CAPABILITIES = [
   },
 ];
 
-// Four case studies pulled straight from the verified portfolio data,
-// chosen for the widest spread of result types (ROAS, cost per lead, order
-// growth, full-service). Nothing here is invented, see /lib/portfolio-data.
-const FEATURED_CLIENTS = ["MyLight.pk", "ZAZ Real Estate", "Nakhlistan PK", "Zafaye CLO"];
-const FEATURED_CATEGORIES: Record<string, string> = {
-  "MyLight.pk": "paid social",
-  "ZAZ Real Estate": "paid social · lead gen",
-  "Nakhlistan PK": "social & content",
-  "Zafaye CLO": "branding & web",
-};
-const FEATURED_WORK = FEATURED_CLIENTS.map(
-  (client) => CASE_STUDIES.find((c) => c.client === client)!,
-);
+// Only clients with an approved case study on /work are shown here.
+const FEATURED = CASE_STUDIES.find((c) => c.client === "MyLight.pk")!;
 
-const TRUST_NAMES = CASE_STUDIES.map((c) => c.client)
-  .concat(MARQUEE_ONLY_NAMES)
-  .filter((name) => !FEATURED_CLIENTS.includes(name))
-  .slice(0, 6);
+const TRUST_NAMES = [
+  "Thaheem Farms",
+  "Vero Eyewear",
+  "Indus Gems US",
+  "Shumaila Asad",
+  "LRN Online Academy",
+  "Jacquard Gallery",
+];
 
 const PROCESS_STEPS = [
   {
@@ -243,22 +236,20 @@ export default function Home() {
           />
           <div style={{ marginBottom: "56px" }} />
 
-          <div className="zm-work">
-            {FEATURED_WORK.map((item) => (
-              <article key={item.client} className="zm-w-item">
-                <div className="zm-w-top">
-                  <span className="zm-who">{item.client}</span>
-                  <span className="zm-cat">{FEATURED_CATEGORIES[item.client]}</span>
-                </div>
-                <p>{item.summary}</p>
-                <div className="zm-w-res">
-                  <b>
-                    <CountUpResult value={item.stat} />
-                  </b>
-                  <span>{item.statLabel}</span>
-                </div>
-              </article>
-            ))}
+          <div className="zm-work zm-work--single">
+            <Link href="/work/mylight" className="zm-w-item">
+              <div className="zm-w-top">
+                <span className="zm-who">{FEATURED.client}</span>
+                <span className="zm-cat">paid social</span>
+              </div>
+              <p>{FEATURED.summary}</p>
+              <div className="zm-w-res">
+                <b>
+                  <CountUpResult value={FEATURED.stat} />
+                </b>
+                <span>{FEATURED.statLabel}</span>
+              </div>
+            </Link>
           </div>
 
           <Link href="/work" className="zm-more">

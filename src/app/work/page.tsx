@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import WorkGrid from "@/components/WorkGrid";
+import ClientCard from "@/components/work/ClientCard";
+import Marquee from "@/components/work/Marquee";
+import WorkGrid from "@/components/work/WorkGrid";
 import Lines from "@/components/motion/Lines";
-import CountUpResult from "@/components/motion/CountUpResult";
-import { CASE_STUDIES } from "@/lib/portfolio-data";
-import { categoryLabel } from "@/lib/work-category";
-import { PORTFOLIO_DRIVE_LINK } from "@/lib/constants";
+import { CLIENTS, WORK } from "@/lib/clients";
+import { SERVICES } from "@/lib/services-data";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Zafaye Media",
-  description:
-    "Selected client work from Zafaye Media across paid social, content, store builds and branding.",
+  title: "Work | Zafaye Media",
+  description: WORK.intro,
 };
 
-const FEATURED_CLIENT = "MyLight.pk";
+const TICKER = [...SERVICES.map((s) => s.name), "clipping"];
+
+const HALF = Math.ceil(CLIENTS.length / 2);
+const ROWS = [CLIENTS.slice(0, HALF), CLIENTS.slice(HALF)];
 
 export default function WorkPage() {
-  const featured = CASE_STUDIES.find((c) => c.client === FEATURED_CLIENT)!;
-
   return (
     <div className="zm-page">
       <section className="zm-phead">
@@ -26,59 +27,49 @@ export default function WorkPage() {
         <div className="zm-wrap">
           <div className="zm-meta">
             <span>selected work</span>
-            <span>verified case studies</span>
+            <span>{WORK.year}</span>
           </div>
-          <Lines as="h1" className="zm-disp zm-h-xl" lines={["ask any of them.", "that is the point."]} />
-          <p className="zm-body">
-            Every account below is one the client owns and can log into today. Nothing here is a
-            number we cannot open inside the platform and show you.
-          </p>
-          <a
-            href={PORTFOLIO_DRIVE_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="zm-btn zm-btn-line"
-            style={{ marginTop: "34px" }}
-          >
-            view full portfolio <span>&#8594;</span>
-          </a>
+          <Lines as="h1" className="zm-disp zm-h-xl" lines={WORK.heading} />
+          <p className="zm-body">{WORK.intro}</p>
+          <dl className="zm-figs">
+            {WORK.stats.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
+
+      <div className="zm-mq-band">
+        <Marquee seconds={90} copies={4} label="services" className="zm-mq-words">
+          {TICKER.map((word) => (
+            <span className="zm-mq-word" key={word}>
+              {word}
+              <i />
+            </span>
+          ))}
+        </Marquee>
+      </div>
 
       <section className="zm-sec">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">01</span>
-            <h2>featured</h2>
-          </div>
-          <div className="zm-feat">
-            <div>
-              <span className="zm-cat">{categoryLabel(featured.client)}</span>
-              <p className="zm-who">{featured.client}</p>
-              <p>{featured.summary}</p>
-              <Link href="/contact" className="zm-btn zm-btn-line" style={{ marginTop: "34px" }}>
-                request the full breakdown <span>&#8594;</span>
-              </Link>
-            </div>
-            <div>
-              <p className="zm-lbl">result</p>
-              <div className="zm-metric">
-                <b>
-                  <CountUpResult value={featured.stat} />
-                </b>
-                <span>{featured.statLabel}</span>
-              </div>
-              {featured.featuredStats?.map((stat) => (
-                <div className="zm-metric" key={stat.label}>
-                  <b>
-                    <CountUpResult value={stat.value} />
-                  </b>
-                  <span>{stat.label}</span>
-                </div>
-              ))}
-            </div>
+            <h2>featured work</h2>
           </div>
         </div>
+        <Marquee seconds={ROWS[0].length * 8} copies={4} label="featured work, first row">
+          {ROWS[0].map((client) => (
+            <ClientCard key={client.name} client={client} className="zm-pc-slide" />
+          ))}
+        </Marquee>
+        <Marquee seconds={ROWS[1].length * 9} copies={4} reverse label="featured work, second row">
+          {ROWS[1].map((client) => (
+            <ClientCard key={client.name} client={client} className="zm-pc-slide" />
+          ))}
+        </Marquee>
       </section>
 
       <section className="zm-sec">
@@ -87,7 +78,7 @@ export default function WorkPage() {
             <span className="zm-mark-num">02</span>
             <h2>all work</h2>
           </div>
-          <WorkGrid excludeClient={FEATURED_CLIENT} />
+          <WorkGrid />
         </div>
       </section>
 
@@ -95,35 +86,17 @@ export default function WorkPage() {
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">03</span>
-            <h2>why these can be checked</h2>
-          </div>
-          <div className="zm-steps">
-            <div className="zm-step">
-              <span className="zm-n">01</span>
-              <h3>your account, your name</h3>
-              <p>
-                Campaigns run inside your own Business Portfolio. If we stop working together,
-                nothing gets taken away with us.
-              </p>
-            </div>
-            <div className="zm-step">
-              <span className="zm-n">02</span>
-              <h3>weekly, in plain language</h3>
-              <p>
-                Spend, result and what changed. No dashboard screenshot that hides the number you
-                actually care about.
-              </p>
-            </div>
-            <div className="zm-step">
-              <span className="zm-n">03</span>
-              <h3>references on request</h3>
-              <p>
-                Ask for the client behind any case study here and we will connect you, with their
-                permission.
-              </p>
-            </div>
+            <h2>trusted by</h2>
           </div>
         </div>
+        <Marquee seconds={110} reverse label="trusted by" className="zm-mq-names">
+          {CLIENTS.map((client) => (
+            <span className="zm-mq-word" key={client.name}>
+              {client.wallLogo ? <Image {...client.wallLogo} alt={client.name} /> : client.name}
+              <i />
+            </span>
+          ))}
+        </Marquee>
       </section>
 
       <section className="zm-cta">
@@ -135,7 +108,7 @@ export default function WorkPage() {
           </div>
           <Lines
             className="zm-disp zm-h-xl"
-            style={{ fontSize: "clamp(2.4rem,7vw,5.4rem)" }}
+            style={{ fontSize: "clamp(2rem,7vw,5.4rem)" }}
             lines={["see what we would do", "with your account."]}
           />
           <p className="zm-body" style={{ maxWidth: "48ch", margin: "30px auto 0" }}>

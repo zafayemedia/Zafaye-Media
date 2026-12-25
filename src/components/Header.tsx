@@ -43,7 +43,7 @@ export default function Header() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
+                aria-current={pathname === link.href ? "page" : pathname.startsWith(`${link.href}/`) ? "true" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {link.label}

@@ -1,0 +1,189 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Marquee from "@/components/work/Marquee";
+import StaticTile, { EmptyTile } from "@/components/work/StaticTile";
+import VideoTile from "@/components/work/VideoTile";
+import Lines from "@/components/motion/Lines";
+import { CLIENTS, findCaseStudy } from "@/lib/clients";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CLIENTS.flatMap((c) => (c.caseStudy ? [{ slug: c.caseStudy.slug }] : []));
+}
+
+export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const client = findCaseStudy((await params).slug);
+  if (!client?.caseStudy) return {};
+  return {
+    title: `${client.name} Case Study | Zafaye Media`,
+    description: client.caseStudy.intro,
+  };
+}
+
+export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+  const client = findCaseStudy((await params).slug);
+  if (!client?.caseStudy) notFound();
+  const study = client.caseStudy;
+
+  return (
+    <div className="zm-page">
+      <section className="zm-phead zm-cs-head">
+        <div className="zm-glow--top" aria-hidden="true" />
+        <div className="zm-wrap">
+          <div className="zm-meta">
+            <Link href="/work" className="zm-cs-back">
+              <span aria-hidden="true">&#8592;</span> all work
+            </Link>
+            <span>case study</span>
+          </div>
+          {study.logo ? (
+            <Image {...study.logo} alt={client.name} className="zm-cs-logo" loading="eager" />
+          ) : (
+            <p className="zm-cs-name">{client.name}</p>
+          )}
+          <Lines as="h1" className="zm-disp zm-h-xl zm-cs-title" lines={study.headline} />
+          <p className="zm-body">{study.intro}</p>
+          <dl className="zm-cs-facts">
+            {study.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="zm-sec">
+        <div className="zm-wrap">
+          <div className="zm-sec-label">
+            <span className="zm-mark-num">01</span>
+            <h2>results</h2>
+          </div>
+          <dl className="zm-cs-results">
+            {study.results.map((figure) => (
+              <div key={figure.label}>
+                <dt>{figure.label}</dt>
+                <dd>{figure.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {study.resultsNote && <p className="zm-cs-note">{study.resultsNote}</p>}
+        </div>
+      </section>
+
+      <section className="zm-sec">
+        <div className="zm-wrap">
+          <div className="zm-sec-label">
+            <span className="zm-mark-num">02</span>
+            <h2>creatives</h2>
+          </div>
+        </div>
+        <Marquee seconds={110} copies={4} reverse label="static creatives">
+          {study.statics.map((item) => (
+            <StaticTile key={item.label} item={item} />
+          ))}
+        </Marquee>
+        <Marquee seconds={110} copies={4} label="video creatives">
+          {study.videos.map((item) =>
+            item.src ? (
+              <VideoTile key={item.label} item={{ ...item, src: item.src }} />
+            ) : (
+              <EmptyTile key={item.label} label={item.label} creator={item.creator} video />
+            ),
+          )}
+        </Marquee>
+      </section>
+
+      <section className="zm-sec">
+        <div className="zm-wrap">
+          <div className="zm-sec-label">
+            <span className="zm-mark-num">03</span>
+            <h2>the work</h2>
+          </div>
+          <div className="zm-cs-story">
+            {study.story.map((part) => (
+              <div key={part.title}>
+                <h3>{part.title}</h3>
+                <p>{part.body}</p>
+              </div>
+            ))}
+          </div>
+          <ol className="zm-cs-steps">
+            {study.steps.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="zm-sec">
+        <div className="zm-wrap">
+          <div className="zm-sec-label">
+            <span className="zm-mark-num">04</span>
+            <h2>proof</h2>
+          </div>
+          {study.proof ? (
+            <figure className="zm-cs-proof-fig">
+              <div className="zm-cs-proof-scroll" role="region" aria-label="Ads Manager screenshot" tabIndex={0}>
+                {/* unoptimized keeps the small text in the screenshot sharp */}
+                <Image
+                  src={study.proof.src}
+                  width={study.proof.width}
+                  height={study.proof.height}
+                  alt={study.proof.alt}
+                  className="zm-cs-proof"
+                  unoptimized
+                />
+              </div>
+              {study.proof.caption && <figcaption>{study.proof.caption}</figcaption>}
+            </figure>
+          ) : (
+            <div className="zm-cs-proof zm-cs-proof-empty" />
+          )}
+        </div>
+      </section>
+
+      <section className="zm-sec">
+        <div className="zm-wrap">
+          <div className="zm-sec-label">
+            <span className="zm-mark-num">05</span>
+            <h2>client words</h2>
+          </div>
+          <figure className="zm-cs-quote">
+            <blockquote>&ldquo;{study.quote.text}&rdquo;</blockquote>
+            <figcaption>{study.quote.by}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="zm-cta">
+        <div className="zm-glow--bottom" aria-hidden="true" />
+        <div className="zm-wrap">
+          <div className="zm-sec-label">
+            <span className="zm-mark-num">06</span>
+            <h2>your turn</h2>
+          </div>
+          <Lines
+            className="zm-disp zm-h-xl"
+            style={{ fontSize: "clamp(2rem,7vw,5.4rem)" }}
+            lines={["see what we would do", "with your account."]}
+          />
+          <p className="zm-body" style={{ maxWidth: "48ch", margin: "30px auto 0" }}>
+            Send your website and what you are spending now. You get a written plan back, whether
+            or not you work with us.
+          </p>
+          <Link href="/contact" className="zm-btn">
+            request a free proposal <span>&#8594;</span>
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,270 @@
+{
+  "heading": [
+    "the numbers,",
+    "not the adjectives."
+  ],
+  "intro": "17 brands this year. Case studies are added as each client approves them.",
+  "year": "2026",
+  "stats": [
+    {
+      "value": "17",
+      "label": "brands in 2026"
+    },
+    {
+      "value": "6.2x",
+      "label": "ROAS on MyLight.pk's winning campaigns"
+    },
+    {
+      "value": "2,860",
+      "label": "purchases from MyLight.pk's winning campaigns"
+    }
+  ],
+  "clients": [
+    {
+      "name": "MyLight.pk",
+      "tags": [
+        "paid social"
+      ],
+      "card": {
+        "value": "6.2x",
+        "label": "return on ad spend, winning campaigns"
+      },
+      "caseStudy": {
+        "slug": "mylight",
+        "logo": {
+          "src": "/images/work/mylight/logo.webp",
+          "width": 408,
+          "height": 184
+        },
+        "headline": [
+          "2-3 orders a day",
+          "to 15-20."
+        ],
+        "intro": "MyLight.pk sells ladies' bags in Pakistan. We ran its Meta ads and made static creatives.",
+        "facts": [
+          {
+            "label": "industry",
+            "value": "fashion and accessories"
+          },
+          {
+            "label": "services",
+            "value": "Meta ads, static ad creatives"
+          },
+          {
+            "label": "period",
+            "value": "24 April 2026 to present"
+          },
+          {
+            "label": "ad spend, winning campaigns",
+            "value": "PKR 1.35M"
+          }
+        ],
+        "results": [
+          {
+            "value": "6.2x",
+            "label": "return on ad spend"
+          },
+          {
+            "value": "PKR 8.4M",
+            "label": "in tracked sales"
+          },
+          {
+            "value": "2,860",
+            "label": "website purchases"
+          },
+          {
+            "value": "PKR 474",
+            "label": "per purchase"
+          }
+        ],
+        "resultsNote": "These are the results of our four winning campaigns. Other campaigns also brought in sales and are not counted here.",
+        "statics": [
+          {
+            "label": "static 01",
+            "src": "/images/work/mylight/static-01.webp",
+            "alt": "MyLight.pk ad: The Haven bag in beige, Rs 2,399"
+          },
+          {
+            "label": "static 02",
+            "src": "/images/work/mylight/static-02.webp",
+            "alt": "MyLight.pk ad: Don't buy this bag, dark brown Caramel Flow tote"
+          },
+          {
+            "label": "static 03",
+            "src": "/images/work/mylight/static-03.webp",
+            "alt": "MyLight.pk ad: Dark brown Haven bag with its free pouch"
+          },
+          {
+            "label": "static 04",
+            "src": "/images/work/mylight/static-04.webp",
+            "alt": "MyLight.pk ad: 11.11 sale, dark brown tote"
+          },
+          {
+            "label": "static 05",
+            "src": "/images/work/mylight/static-05.webp",
+            "alt": "MyLight.pk ad: One for work, one for the weekend, two totes held up"
+          },
+          {
+            "label": "static 06",
+            "src": "/images/work/mylight/static-06.webp",
+            "alt": "MyLight.pk ad: The Haven bag in dark brown, Rs 2,399"
+          },
+          {
+            "label": "static 07",
+            "src": "/images/work/mylight/static-07.webp",
+            "alt": "MyLight.pk ad: Mix and match, three handbags on linen"
+          },
+          {
+            "label": "static 08",
+            "src": "/images/work/mylight/static-08.webp",
+            "alt": "MyLight.pk ad: Add the pouch, it's on us, beige Amara tote"
+          },
+          {
+            "label": "static 09",
+            "src": "/images/work/mylight/static-09.webp",
+            "alt": "MyLight.pk ad: The suede edit, three suede totes on a rail"
+          },
+          {
+            "label": "static 10",
+            "src": "/images/work/mylight/static-10.webp",
+            "alt": "MyLight.pk ad: Now every bag comes in pairs, four bags with pouches"
+          }
+        ],
+        "videos": [
+          {
+            "label": "video 01",
+            "src": "/images/work/mylight/video-01.mp4",
+            "poster": "/images/work/mylight/video-01.webp",
+            "creator": true
+          },
+          {
+            "label": "video 02",
+            "src": "/images/work/mylight/video-02.mp4",
+            "poster": "/images/work/mylight/video-02.webp",
+            "creator": true
+          },
+          {
+            "label": "video 03",
+            "src": "/images/work/mylight/video-03.mp4",
+            "poster": "/images/work/mylight/video-03.webp",
+            "creator": true
+          },
+          {
+            "label": "video 04",
+            "src": "/images/work/mylight/video-04.mp4",
+            "poster": "/images/work/mylight/video-04.webp",
+            "creator": true
+          },
+          {
+            "label": "video 05",
+            "src": "/images/work/mylight/video-05.mp4",
+            "poster": "/images/work/mylight/video-05.webp",
+            "creator": true
+          },
+          {
+            "label": "video 06",
+            "src": "/images/work/mylight/video-06.mp4",
+            "poster": "/images/work/mylight/video-06.webp",
+            "creator": true
+          },
+          {
+            "label": "video 07",
+            "src": "/images/work/mylight/video-07.mp4",
+            "poster": "/images/work/mylight/video-07.webp",
+            "creator": true
+          },
+          {
+            "label": "video 08",
+            "src": "/images/work/mylight/video-08.mp4",
+            "poster": "/images/work/mylight/video-08.webp",
+            "creator": true
+          }
+        ],
+        "story": [
+          {
+            "title": "challenge",
+            "body": "The brand needed to scale. Orders were 2 to 3 a day and inconsistent."
+          },
+          {
+            "title": "approach",
+            "body": "We started with a CBO campaign, found the winning creatives and moved them into a scaling campaign. The budget started at PKR 1,000 a day and grew gradually, scaling vertically and horizontally with new creatives."
+          },
+          {
+            "title": "result",
+            "body": "Orders reached 6 to 7 a day soon after, then about 15 to 20, while we kept working against creative fatigue. Followers grew from 1,012 to 5,293."
+          }
+        ],
+        "steps": [
+          {
+            "title": "test",
+            "body": "CBO campaign"
+          },
+          {
+            "title": "pick",
+            "body": "Winning creatives"
+          },
+          {
+            "title": "scale",
+            "body": "Budget and new creatives, gradually"
+          }
+        ],
+        "proof": {
+          "src": "/images/work/mylight/proof.webp",
+          "width": 1821,
+          "height": 469,
+          "alt": "Meta Ads Manager for MyLight.pk, showing four campaigns with 606, 73, 2,084 and 97 website purchases and a results ROAS of 6.71, 6.57, 6.10 and 6.05",
+          "caption": "Our four winning campaigns. Added together, they give the results above. Account details are hidden."
+        },
+        "quote": {
+          "text": "I had Zafaye Media run Meta ads for my brand, and honestly I really liked their service. The results were very good too, with a clear difference in both sales and reach. What I liked most is that Zakria is very cooperative, explains everything in detail and does the work with full responsibility. If anyone needs a marketing team that really delivers results, I would definitely recommend Zafaye Media.",
+          "by": "Ansar Majeed, Owner, MyLight.pk (translated from Roman Urdu)"
+        }
+      }
+    },
+    {
+      "name": "Opure PK"
+    },
+    {
+      "name": "Tactron International"
+    },
+    {
+      "name": "LRN Online Academy"
+    },
+    {
+      "name": "Matheza Tutors"
+    },
+    {
+      "name": "Thaheem Farms"
+    },
+    {
+      "name": "Jacquard Gallery"
+    },
+    {
+      "name": "Irhamirhaa"
+    },
+    {
+      "name": "Peak Prep Academy"
+    },
+    {
+      "name": "Vero Eyewear"
+    },
+    {
+      "name": "Indus Gems"
+    },
+    {
+      "name": "Professional Hearing Solutions"
+    },
+    {
+      "name": "Shumaila Asad"
+    },
+    {
+      "name": "Amari"
+    },
+    {
+      "name": "EasyPrez"
+    },
+    {
+      "name": "Hyzora"
+    }
+  ]
+}

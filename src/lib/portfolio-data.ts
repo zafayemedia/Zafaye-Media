@@ -4,25 +4,18 @@ export type CaseStudy = {
   stat: string;
   statLabel: string;
   summary: string;
-  // Only used on the /work "featured" block, which has room for more than
-  // one metric. Optional — most case studies only have the one verified
-  // figure above.
-  featuredStats?: { value: string; label: string }[];
 };
 
 // Ordered strongest results and broadest scope first, down to the least specific.
 export const CASE_STUDIES: CaseStudy[] = [
   {
     client: "MyLight.pk",
-    category: "Leather tote bag brand",
-    stat: "8.4x",
-    statLabel: "Average ROAS",
+    category: "Ladies' bags, Pakistan",
+    // Keep these in line with the case study in clients.json.
+    stat: "6.2x",
+    statLabel: "Return on ad spend, winning campaigns",
     summary:
-      "Scaled from 1-2 orders a day to 15-20 orders a day on Meta ads, at an average return on ad spend of 8.4x.",
-    featuredStats: [
-      { value: "PKR 300-400", label: "Cost per result" },
-      { value: "400+", label: "Orders generated a month" },
-    ],
+      "Scaled from 2-3 orders a day to 15-20 orders a day on Meta ads. Our four winning campaigns returned 6.2x on ad spend.",
   },
   {
     client: "Thaheem Farms",
