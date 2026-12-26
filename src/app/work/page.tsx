@@ -21,36 +21,40 @@ const ROWS = [CLIENTS.slice(0, HALF), CLIENTS.slice(HALF)];
 export default function WorkPage() {
   return (
     <div className="zm-page">
-      <section className="zm-phead">
-        <div className="zm-glow--top" aria-hidden="true" />
-        <div className="zm-glow--echo" aria-hidden="true" />
-        <div className="zm-wrap">
-          <div className="zm-meta">
-            <span>selected work</span>
-            <span>{WORK.year}</span>
+      <div className="zm-opening">
+        <section className="zm-phead">
+          <div className="zm-glow--top" aria-hidden="true" />
+          <div className="zm-wrap">
+            <div className="zm-meta">
+              <span>selected work</span>
+              <span>{WORK.year}</span>
+            </div>
+            <Lines as="h1" className="zm-disp zm-h-xl" lines={WORK.heading} />
+            <p className="zm-body">{WORK.intro}</p>
+            <dl className="zm-figs">
+              {WORK.stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <Lines as="h1" className="zm-disp zm-h-xl" lines={WORK.heading} />
-          <p className="zm-body">{WORK.intro}</p>
-          <dl className="zm-figs">
-            {WORK.stats.map((stat) => (
-              <div key={stat.label}>
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+        </section>
 
-      <div className="zm-mq-band">
-        <Marquee seconds={90} copies={4} label="services" className="zm-mq-words">
-          {TICKER.map((word) => (
-            <span className="zm-mq-word" key={word}>
-              {word}
-              <i />
-            </span>
-          ))}
-        </Marquee>
+        <div className="zm-seam" aria-hidden="true">
+          <div className="zm-glow--echo" />
+        </div>
+        <div className="zm-mq-band">
+          <Marquee seconds={90} copies={4} label="services" className="zm-mq-words">
+            {TICKER.map((word) => (
+              <span className="zm-mq-word" key={word}>
+                {word}
+                <i />
+              </span>
+            ))}
+          </Marquee>
+        </div>
       </div>
 
       <section className="zm-sec">

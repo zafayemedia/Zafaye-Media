@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import FeaturedReviews from "@/components/FeaturedReviews";
 import Lines from "@/components/motion/Lines";
 import CountUpResult from "@/components/motion/CountUpResult";
+import { findCaseStudy } from "@/lib/clients";
 import { SITE } from "@/lib/constants";
 import { CASE_STUDIES } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
@@ -68,6 +70,9 @@ const CAPABILITIES = [
 // Only clients with an approved case study on /work are shown here.
 const FEATURED = CASE_STUDIES.find((c) => c.client === "MyLight.pk")!;
 
+// Phones only: real ads from the case study, so the section is not all text.
+const FEATURED_ADS = (findCaseStudy("mylight")?.caseStudy?.statics ?? []).slice(1, 7);
+
 const TRUST_NAMES = [
   "Thaheem Farms",
   "Vero Eyewear",
@@ -103,34 +108,48 @@ export default function Home() {
 
   return (
     <div className="zm-page">
-      {/* Hero */}
-      <section className="zm-hero">
-        <div className="zm-glow--top" aria-hidden="true" />
-        <div className="zm-glow--echo" aria-hidden="true" />
-        <div className="zm-wrap">
-          <div className="zm-hero-meta">
-            <span>digital marketing agency</span>
-            <span>pakistan &middot; new york</span>
+      {/* Hero, with the services strip directly under it */}
+      <div className="zm-opening">
+        <section className="zm-hero">
+          <div className="zm-glow--top" aria-hidden="true" />
+          <div className="zm-wrap">
+            <div className="zm-hero-meta">
+              <span>digital marketing agency</span>
+              <span>pakistan &middot; new york</span>
+            </div>
+            <Lines
+              as="h1"
+              className="zm-disp zm-h-xl"
+              lines={[
+                <span key="paid">
+                  paid, organic <em>&amp;</em>
+                </span>,
+                "everything between",
+              ]}
+            />
+            <div className="zm-hero-foot">
+              <p className="zm-body">
+                We run the ads, the content, the clipping, the store and the brand behind them. One
+                team, one account you own, reported in plain language every week.
+              </p>
+              <span className="zm-scroll-hint">scroll</span>
+            </div>
           </div>
-          <Lines
-            as="h1"
-            className="zm-disp zm-h-xl"
-            lines={[
-              <>
-                paid, organic <em>&amp;</em>
-              </>,
-              "everything between",
-            ]}
-          />
-          <div className="zm-hero-foot">
-            <p className="zm-body">
-              We run the ads, the content, the clipping, the store and the brand behind them. One
-              team, one account you own, reported in plain language every week.
-            </p>
-            <span className="zm-scroll-hint">scroll</span>
+        </section>
+        <div className="zm-seam" aria-hidden="true">
+          <div className="zm-glow--echo" />
+        </div>
+        <div className="zm-strip" aria-hidden="true">
+          <div className="zm-strip-track">
+            {[...SERVICE_WORDS, ...SERVICE_WORDS].map((word, i) => (
+              <span key={`${word}-${i}`}>
+                {word}
+                <i />
+              </span>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 01 the agency */}
       <section className="zm-sec">
@@ -152,7 +171,7 @@ export default function Home() {
                 yourself, any day, inside your own accounts.
               </p>
             </div>
-            <div className="zm-intro-cols">
+            <div className="zm-intro-cols zm-swipe">
               <div>
                 <h3>ownership</h3>
                 <p>
@@ -179,18 +198,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Marquee strip */}
-      <div className="zm-strip" aria-hidden="true">
-        <div className="zm-strip-track">
-          {[...SERVICE_WORDS, ...SERVICE_WORDS].map((word, i) => (
-            <span key={`${word}-${i}`}>
-              {word}
-              <i />
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* 02 what we do */}
       <section className="zm-sec">
         <div className="zm-wrap">
@@ -207,18 +214,20 @@ export default function Home() {
             </div>
           </div>
 
-          {CAPABILITIES.map((cap) => (
-            <Link key={cap.n} href={cap.href} className="zm-cap">
-              <span className="zm-n">{cap.n}</span>
-              <h3>{cap.name}</h3>
-              <div className="zm-tags">
-                {cap.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-              <span className="zm-go">&#8594;</span>
-            </Link>
-          ))}
+          <div className="zm-caps">
+            {CAPABILITIES.map((cap) => (
+              <Link key={cap.n} href={cap.href} className="zm-cap">
+                <span className="zm-n">{cap.n}</span>
+                <h3>{cap.name}</h3>
+                <div className="zm-tags">
+                  {cap.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+                <span className="zm-go">&#8594;</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -234,7 +243,18 @@ export default function Home() {
             lines={["the numbers,", "not the adjectives."]}
             as="p"
           />
-          <div style={{ marginBottom: "56px" }} />
+          <div className="zm-gap" />
+
+          <div className="zm-ads zm-swipe">
+            {FEATURED_ADS.map(
+              (ad) =>
+                ad.src && (
+                  <div key={ad.src}>
+                    <Image src={ad.src} alt={ad.alt ?? ad.label} width={800} height={1000} sizes="200px" />
+                  </div>
+                ),
+            )}
+          </div>
 
           <div className="zm-work zm-work--single">
             <Link href="/work/mylight" className="zm-w-item">
@@ -272,9 +292,9 @@ export default function Home() {
             lines={["every service begins", "with a complimentary first step."]}
             as="p"
           />
-          <div style={{ marginBottom: "56px" }} />
+          <div className="zm-gap" />
 
-          <div className="zm-tiers">
+          <div className="zm-tiers zm-swipe">
             <div className="zm-tier zm-feature">
               <span className="zm-n">01</span>
               <div className="zm-name">complimentary start</div>
@@ -347,6 +367,11 @@ export default function Home() {
           </div>
 
           <FeaturedReviews />
+          <Link href="/reviews" className="zm-more zm-phone-only">
+            <span className="zm-mark-num">&#43;</span>
+            <h3>read full reviews</h3>
+            <span className="zm-go">&#8594;</span>
+          </Link>
 
           {TRUST_NAMES.length > 0 && (
             <div className="zm-trust">
@@ -369,8 +394,8 @@ export default function Home() {
             <h2>how it runs</h2>
           </div>
           <Lines className="zm-disp zm-h-lg" lines={["we do not blindfire."]} as="p" />
-          <div style={{ marginBottom: "56px" }} />
-          <div className="zm-steps">
+          <div className="zm-gap" />
+          <div className="zm-steps zm-swipe">
             {PROCESS_STEPS.map((step) => (
               <div key={step.n} className="zm-step">
                 <span className="zm-n">{step.n}</span>

@@ -59,7 +59,7 @@ export default function ServicesPage() {
               <div className="zm-svc-grid">
                 <div>
                   <h3 className="zm-svc-h">{detail.approachHeading}</h3>
-                  <ol className="zm-std">
+                  <ol className="zm-std zm-swipe">
                     {detail.approach.map((item, n) => (
                       <li key={item.title}>
                         <span className="zm-n">{String(n + 1).padStart(2, "0")}</span>
@@ -75,7 +75,7 @@ export default function ServicesPage() {
                       <h3 className="zm-svc-h" style={{ marginTop: "44px" }}>
                         {detail.processHeading}
                       </h3>
-                      <ol className="zm-process">
+                      <ol className="zm-process zm-swipe">
                         {detail.process.map((step) => (
                           <li key={step}>{step}</li>
                         ))}
@@ -86,7 +86,7 @@ export default function ServicesPage() {
 
                 <div>
                   <h3 className="zm-svc-h">who it is for</h3>
-                  <ul className="zm-who-list">
+                  <ul className="zm-who-list zm-swipe">
                     {service.tiers.map((tier) => (
                       <li key={tier.slug}>
                         <b>{tier.name}</b>

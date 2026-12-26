@@ -16,7 +16,7 @@ export default function ComplimentaryStart({
         <span className="zm-comp-pill">complimentary</span>
         <p>Every service begins with a complimentary first step. No fee and no commitment.</p>
       </div>
-      <div className={`zm-comp-grid${options.length === 1 ? " zm-comp-one" : ""}`}>
+      <div className={`zm-comp-grid${options.length === 1 ? " zm-comp-one" : " zm-swipe"}`}>
         {options.map((option) => (
           <div key={option.title} className="zm-comp-opt">
             <h3>{option.title}</h3>

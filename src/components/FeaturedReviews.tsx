@@ -36,7 +36,7 @@ export default async function FeaturedReviews() {
   }
 
   return (
-    <div className="zm-voices">
+    <div className="zm-voices zm-voices-short zm-swipe">
       {reviews.map((review) => (
         <article key={review.id} className="zm-voice">
           <span className="zm-q" aria-hidden="true">

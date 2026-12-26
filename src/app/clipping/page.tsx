@@ -71,7 +71,7 @@ export default function ClippingPage() {
                 path to.
               </p>
             </div>
-            <div className="zm-stack">
+            <div className="zm-stack zm-swipe">
               <div>
                 <h3>volume, not one hero video</h3>
                 <p>
@@ -112,7 +112,7 @@ export default function ClippingPage() {
             style={{ marginBottom: "56px" }}
             lines={["reach you cannot buy", "and cannot fake."]}
           />
-          <div className="zm-steps">
+          <div className="zm-steps zm-swipe">
             <div className="zm-step">
               <span className="zm-n">01</span>
               <h3>it compounds</h3>
@@ -148,7 +148,7 @@ export default function ClippingPage() {
             <span className="zm-mark-num">03</span>
             <h2>how a campaign runs</h2>
           </div>
-          <div className="zm-steps zm-four">
+          <div className="zm-steps zm-four zm-swipe">
             <div className="zm-step">
               <span className="zm-n">01</span>
               <h3>brief &amp; footage</h3>
@@ -242,7 +242,7 @@ export default function ClippingPage() {
             <span className="zm-mark-num">05</span>
             <h2>who this is for</h2>
           </div>
-          <div className="zm-panels zm-p2">
+          <div className="zm-panels zm-p2 zm-swipe">
             <div className="zm-panel zm-feature">
               <span className="zm-n">good fit</span>
               <ul style={{ marginTop: "10px" }}>

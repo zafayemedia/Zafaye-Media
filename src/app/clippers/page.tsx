@@ -75,7 +75,7 @@ export default function ClippersPage() {
             <span className="zm-mark-num">02</span>
             <h2>how it works</h2>
           </div>
-          <div className="zm-steps zm-four">
+          <div className="zm-steps zm-four zm-swipe">
             <div className="zm-step">
               <span className="zm-n">01</span>
               <h3>apply</h3>
@@ -119,7 +119,7 @@ export default function ClippersPage() {
             <span className="zm-mark-num">03</span>
             <h2>what you need</h2>
           </div>
-          <div className="zm-panels zm-p2">
+          <div className="zm-panels zm-p2 zm-swipe">
             <div className="zm-panel zm-feature">
               <span className="zm-n">we are looking for</span>
               <ul style={{ marginTop: "10px" }}>
