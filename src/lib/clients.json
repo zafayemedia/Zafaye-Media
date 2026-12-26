@@ -27,7 +27,8 @@
       ],
       "card": {
         "value": "5.6x",
-        "label": "return on ad spend"
+        "label": "return on ad spend",
+        "summary": "Scaled from 2-3 orders a day to 15-20 orders a day on Meta ads, at a return on ad spend of 5.6x."
       },
       "caseStudy": {
         "slug": "mylight",
@@ -236,7 +237,8 @@
       ],
       "card": {
         "value": "30 to 109",
-        "label": "purchases a month, October to November"
+        "label": "purchases a month, October to November",
+        "summary": "Grew from 30 purchases in October to 109 in November on Meta ads, at a 21% lower cost per purchase."
       },
       "caseStudy": {
         "slug": "opure",

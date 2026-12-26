@@ -554,9 +554,9 @@ a.zm-cap:hover .zm-go {
   background: var(--zm-line-soft);
   border: 1px solid var(--zm-line-soft);
 }
-/* One client only: a single full-width card */
-.zm-work--single {
-  grid-template-columns: 1fr;
+/* An odd number of clients: the last card fills its row */
+.zm-work > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .zm-w-item {
   background: var(--zm-black);
@@ -3224,7 +3224,13 @@ button.zm-tile {
     grid-column: 2;
   }
 
-  /* homepage: real ads above the featured client */
+  /* homepage: featured clients swipe, the figure sits above its label */
+  .zm-work.zm-swipe .zm-w-res {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* homepage: real ads above the featured clients */
   .zm-ads.zm-swipe > * {
     flex-basis: 200px;
     padding: 0;

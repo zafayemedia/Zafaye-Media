@@ -3,11 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import FeaturedReviews from "@/components/FeaturedReviews";
 import Lines from "@/components/motion/Lines";
-import CountUpResult from "@/components/motion/CountUpResult";
 import Marquee from "@/components/work/Marquee";
-import { CLIENTS, findCaseStudy } from "@/lib/clients";
+import { CLIENTS, caseStudyHref } from "@/lib/clients";
 import { SITE } from "@/lib/constants";
-import { CASE_STUDIES } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
 
 export const metadata: Metadata = {
@@ -68,11 +66,14 @@ const CAPABILITIES = [
   },
 ];
 
-// Only clients with an approved case study on /work are shown here.
-const FEATURED = CASE_STUDIES.find((c) => c.client === "MyLight.pk")!;
+// Every client with an approved case study is featured here.
+const FEATURED = CLIENTS.filter((client) => client.caseStudy);
 
-// Phones only: real ads from the case study, so the section is not all text.
-const FEATURED_ADS = (findCaseStudy("mylight")?.caseStudy?.statics ?? []).slice(1, 7);
+// Phones only: real ads, one from each case study in turn, so the section is not all text.
+const FEATURED_ADS = [1, 2, 3, 4, 5, 6]
+  .flatMap((i) => FEATURED.map((client) => client.caseStudy?.statics[i]))
+  .filter((ad) => ad !== undefined)
+  .slice(0, Math.max(8, FEATURED.length));
 
 const PROCESS_STEPS = [
   {
@@ -248,20 +249,20 @@ export default function Home() {
             )}
           </div>
 
-          <div className="zm-work zm-work--single">
-            <Link href="/work/mylight" className="zm-w-item">
-              <div className="zm-w-top">
-                <span className="zm-who">{FEATURED.client}</span>
-                <span className="zm-cat">paid social</span>
-              </div>
-              <p>{FEATURED.summary}</p>
-              <div className="zm-w-res">
-                <b>
-                  <CountUpResult value={FEATURED.stat} />
-                </b>
-                <span>{FEATURED.statLabel}</span>
-              </div>
-            </Link>
+          <div className={`zm-work${FEATURED.length > 1 ? " zm-swipe" : ""}`}>
+            {FEATURED.map((client) => (
+              <Link href={caseStudyHref(client) ?? "/work"} className="zm-w-item" key={client.name}>
+                <div className="zm-w-top">
+                  <span className="zm-who">{client.name}</span>
+                  <span className="zm-cat">{client.tags?.[0]}</span>
+                </div>
+                <p>{client.card?.summary}</p>
+                <div className="zm-w-res">
+                  <b>{client.card?.value}</b>
+                  <span>{client.card?.label}</span>
+                </div>
+              </Link>
+            ))}
           </div>
 
           <Link href="/work" className="zm-more">

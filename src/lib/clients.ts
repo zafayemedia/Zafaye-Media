@@ -2,6 +2,7 @@ import data from "./clients.json";
 
 // Everything on /work and /work/[slug] comes from clients.json. To add a
 // client's results, fill in "tags", "card" and "caseStudy" for their entry.
+// Every client with a case study is also featured on the homepage.
 // A client with only a name shows as "case study coming soon", with no link.
 
 type Figure = { value: string; label: string };
@@ -41,7 +42,8 @@ export type Client = {
   name: string;
   // Filter tabs on /work are built from these.
   tags?: string[];
-  card?: Figure;
+  // The summary is the text on the homepage card.
+  card?: Figure & { summary: string };
   // Replaces the name in the "trusted by" row.
   wallLogo?: Picture;
   caseStudy?: CaseStudy;
