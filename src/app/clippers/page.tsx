@@ -31,7 +31,7 @@ export default function ClippersPage() {
       </section>
 
       {/* 01 how you get paid */}
-      <section className="zm-sec" id="pay">
+      <section className="zm-sec zm-silver" id="pay">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">01</span>
@@ -113,7 +113,7 @@ export default function ClippersPage() {
       </section>
 
       {/* 03 what you need */}
-      <section className="zm-sec" id="need">
+      <section className="zm-sec zm-silver" id="need">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">03</span>
@@ -169,7 +169,7 @@ export default function ClippersPage() {
       </section>
 
       {/* 05 apply */}
-      <section className="zm-sec" id="apply">
+      <section className="zm-sec zm-silver" id="apply">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">05</span>

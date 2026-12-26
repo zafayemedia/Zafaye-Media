@@ -101,7 +101,7 @@ export default function ClippingPage() {
       {/* 02 why it works — no stat block yet, see /lib/portfolio-data note in CLAUDE.md:
           an empty section beats an invented number, so this is left out entirely
           until the first campaigns close. */}
-      <section className="zm-sec" id="why">
+      <section className="zm-sec zm-silver" id="why">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">02</span>
@@ -183,7 +183,7 @@ export default function ClippingPage() {
       </section>
 
       {/* 04 what we handle */}
-      <section className="zm-sec" id="handle">
+      <section className="zm-sec zm-silver" id="handle">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">04</span>
@@ -243,7 +243,7 @@ export default function ClippingPage() {
             <h2>who this is for</h2>
           </div>
           <div className="zm-panels zm-p2 zm-swipe">
-            <div className="zm-panel zm-feature">
+            <div className="zm-panel zm-feature zm-silver">
               <span className="zm-n">good fit</span>
               <ul style={{ marginTop: "10px" }}>
                 <li>you have existing long form footage</li>
@@ -267,7 +267,7 @@ export default function ClippingPage() {
       </section>
 
       {/* 06 start a campaign */}
-      <section className="zm-sec" id="inquire">
+      <section className="zm-sec zm-silver" id="inquire">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">06</span>

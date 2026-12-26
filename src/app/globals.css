@@ -124,7 +124,7 @@ a.zm-focus,
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 .zm-header.zm-stuck {
-  background: rgba(0, 0, 0, 0.86);
+  background: rgba(0, 0, 0, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--zm-line-soft);
@@ -956,29 +956,11 @@ a.zm-cap:hover .zm-go {
   font-size: 0.82rem;
   text-transform: lowercase;
 }
-.zm-trust {
-  margin-top: 60px;
-  display: flex;
-  align-items: center;
-  gap: 44px;
-  flex-wrap: wrap;
-}
-.zm-trust .zm-lbl {
+/* label over the sliding client names on the homepage */
+.zm-trust-lbl {
+  margin: 60px 0 20px;
   color: var(--zm-dim);
   font-size: 0.8rem;
-  text-transform: lowercase;
-  white-space: nowrap;
-}
-.zm-trust .zm-names {
-  display: flex;
-  gap: 38px;
-  flex-wrap: wrap;
-}
-.zm-trust .zm-names span {
-  font-family: var(--font-archivo), sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  color: var(--zm-muted);
   text-transform: lowercase;
 }
 
@@ -1083,6 +1065,9 @@ a.zm-cap:hover .zm-go {
 .zm-field ::placeholder {
   color: var(--zm-dim);
 }
+.zm-err {
+  color: var(--zm-orange);
+}
 .zm-form-foot {
   margin-top: 36px;
   display: flex;
@@ -1168,7 +1153,7 @@ a.zm-cap:hover .zm-go {
 .zm-panel .zm-start,
 .zm-incl h4,
 .zm-voice .zm-who,
-.zm-trust .zm-lbl,
+.zm-trust-lbl,
 .zm-step .zm-n,
 .zm-field label,
 .zm-big-num span,
@@ -3328,22 +3313,91 @@ button.zm-tile {
     margin-top: 18px;
     gap: 9px;
   }
-  .zm-trust {
-    display: block;
+  .zm-trust-lbl {
     margin-top: 40px;
   }
-  .zm-trust .zm-names {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    margin-top: 18px;
-    background: var(--zm-line);
-    border: 1px solid var(--zm-line);
-  }
-  .zm-trust .zm-names span {
-    padding: 22px 8px;
-    background: var(--zm-black);
-    font-size: 0.95rem;
-    text-align: center;
+}
+
+/* ==========================================================================
+   Silver sections (brand guidelines p.13, 14 and 22). Add "zm-silver" to every
+   second section, so a change of ground marks where a new one starts. Ink text
+   on silver. Orange is too weak for text here, so it stays a dot or a rule.
+   The one highlighted card takes the opposite ground of its section.
+   ========================================================================== */
+.zm-silver,
+.zm-sec:not(.zm-silver) .zm-tiergrid .zm-feature {
+  --zm-black: #f4f6fa;
+  --zm-raise: #f4f6fa;
+  --zm-line: rgba(10, 10, 12, 0.2);
+  --zm-line-soft: rgba(10, 10, 12, 0.13);
+  --zm-text: #0a0a0c;
+  --zm-muted: #5c5c63;
+  --zm-dim: #5c5c63;
+  --zm-btn: #0a0a0c;
+  --zm-orange: #0a0a0c;
+  color-scheme: light;
+  accent-color: #0a0a0c;
+  color: var(--zm-text);
+  background: linear-gradient(160deg, #f4f6fa 0%, #e2e7f0 55%, #dce2ee 100%);
+}
+.zm-silver .zm-feature.zm-feature,
+.zm-silver .zm-comp,
+.zm-silver .zm-pc-live,
+.zm-silver .zm-cs-results {
+  --zm-black: #000000;
+  --zm-raise: #0a0a0c;
+  --zm-line: rgba(255, 255, 255, 0.13);
+  --zm-line-soft: rgba(255, 255, 255, 0.07);
+  --zm-text: #ffffff;
+  --zm-muted: #a0adcb;
+  --zm-dim: #a0adcb;
+  --zm-btn: #ededef;
+  --zm-orange: #fa7317;
+  color-scheme: dark;
+  accent-color: #ededef;
+  color: var(--zm-text);
+  background: var(--zm-raise);
+}
+.zm-silver::before {
+  display: none;
+}
+/* short orange rule in place of the orange label */
+.zm-silver .zm-sec-label {
+  align-items: center;
+}
+.zm-silver .zm-sec-label::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 2px;
+  background: #fa7317;
+}
+/* light weight type thins out on a light ground */
+.zm-silver :is(p, li, small, dt, input, select, textarea),
+.zm-silver .zm-who-list span,
+.zm-sec:not(.zm-silver) .zm-tiergrid .zm-feature :is(.zm-note, li, small) {
+  font-weight: 400;
+}
+/* solid ground under the see-through hairlines */
+.zm-silver .zm-cs-results {
+  background: linear-gradient(var(--zm-line), var(--zm-line)), #000000;
+}
+.zm-silver .zm-rating-row button:not(.zm-on) {
+  color: rgba(10, 10, 12, 0.42);
+}
+/* orange can still draw a line here, so it marks focus and errors as one */
+.zm-silver .zm-mq-word i {
+  background: #fa7317;
+}
+.zm-silver .zm-field :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+  border-bottom-color: #fa7317;
+}
+.zm-silver .zm-err {
+  padding-left: 12px;
+  border-left: 2px solid #fa7317;
+}
+@media (max-width: 1000px) {
+  .zm-silver .zm-swipe.zm-swipe > :is(.zm-step, li) {
+    background: var(--zm-raise);
   }
 }

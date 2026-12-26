@@ -40,7 +40,7 @@ export default function ServicesPage() {
       {SERVICES.map((service, i) => {
         const detail = SERVICE_DETAILS[service.id];
         return (
-          <section key={service.id} className="zm-sec" id={service.id}>
+          <section key={service.id} className={`zm-sec${i % 2 === 0 ? " zm-silver" : ""}`} id={service.id}>
             <div className="zm-wrap">
               <div className="zm-sec-label">
                 <span className="zm-mark-num">{String(i + 1).padStart(2, "0")}</span>
@@ -118,7 +118,7 @@ export default function ServicesPage() {
       })}
 
       {/* 07 creative standard */}
-      <section className="zm-sec" id="standard">
+      <section className="zm-sec zm-silver" id="standard">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">07</span>

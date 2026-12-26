@@ -33,7 +33,7 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-contact-grid">
             <div>

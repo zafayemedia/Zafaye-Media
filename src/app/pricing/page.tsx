@@ -40,7 +40,7 @@ export default function PricingPage() {
       </section>
 
       {/* 01 pricing at a glance */}
-      <section className="zm-sec" id="glance">
+      <section className="zm-sec zm-silver" id="glance">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">01</span>
@@ -55,7 +55,12 @@ export default function PricingPage() {
       </section>
 
       {SERVICES.map((service, i) => (
-        <ServiceTiers key={service.id} service={service} number={String(i + 2).padStart(2, "0")}>
+        <ServiceTiers
+          key={service.id}
+          service={service}
+          number={String(i + 2).padStart(2, "0")}
+          silver={i % 2 === 1}
+        >
           {service.id === "paid" && <MetaComparison />}
         </ServiceTiers>
       ))}
@@ -86,7 +91,7 @@ export default function PricingPage() {
       </section>
 
       {/* 09 key terms */}
-      <section className="zm-sec" id="terms">
+      <section className="zm-sec zm-silver" id="terms">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">09</span>

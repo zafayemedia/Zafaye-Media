@@ -136,7 +136,7 @@ export default function ReviewForm() {
       </div>
 
       {status === "error" && (
-        <p style={{ color: "var(--zm-orange)", fontSize: "0.85rem", marginTop: "16px" }}>
+        <p className="zm-err" style={{ fontSize: "0.85rem", marginTop: "16px" }}>
           {errorMessage}
         </p>
       )}

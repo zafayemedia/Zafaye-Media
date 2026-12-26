@@ -57,7 +57,7 @@ export default function WorkPage() {
         </div>
       </div>
 
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">01</span>
@@ -86,7 +86,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">03</span>

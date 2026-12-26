@@ -57,7 +57,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">01</span>
@@ -98,7 +98,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </Marquee>
       </section>
 
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">03</span>
@@ -150,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">05</span>

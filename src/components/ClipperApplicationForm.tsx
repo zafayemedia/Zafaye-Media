@@ -20,7 +20,7 @@ type Errors = Record<string, string>;
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" style={{ color: "var(--zm-orange)", fontSize: "0.8rem", marginTop: "8px" }}>
+    <p id={id} role="alert" className="zm-err" style={{ fontSize: "0.8rem", marginTop: "8px" }}>
       {message}
     </p>
   );
@@ -412,7 +412,7 @@ export default function ClipperApplicationForm() {
         <input type="text" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className="zm-mark-num" style={{ marginBottom: "-10px" }}>
+      <p className="zm-mark-num" style={{ marginBottom: "14px" }}>
         about you
       </p>
       <TextField name="full_name" label="full name" required errors={errors} placeholder="your name" />
@@ -430,7 +430,7 @@ export default function ClipperApplicationForm() {
       <TextField name="city" label="city" required errors={errors} placeholder="e.g. your city" />
       <CheckboxField name="age_confirmed" label="I am 18 years or older" errors={errors} />
 
-      <p className="zm-mark-num" style={{ margin: "40px 0 -10px" }}>
+      <p className="zm-mark-num" style={{ margin: "40px 0 14px" }}>
         your pages, fill in at least one
       </p>
       <FieldError id="page_urls-error" message={errors.page_urls} />
@@ -440,7 +440,7 @@ export default function ClipperApplicationForm() {
       <TextField name="facebook_url" label="facebook url" type="url" errors={errors} placeholder="https://facebook.com/yourpage" />
       <TextField name="other_platform_url" label="other platform" type="url" errors={errors} placeholder="optional" />
 
-      <p className="zm-mark-num" style={{ margin: "40px 0 -10px" }}>
+      <p className="zm-mark-num" style={{ margin: "40px 0 14px" }}>
         page details
       </p>
       <SelectField name="main_platform" label="main platform" options={MAIN_PLATFORMS} required errors={errors} />
@@ -457,7 +457,7 @@ export default function ClipperApplicationForm() {
       <SelectField name="niche" label="page niche" options={NICHES} required errors={errors} />
       <SelectField name="page_age_range" label="how long have you run this page" options={PAGE_AGE_RANGES} required errors={errors} />
 
-      <p className="zm-mark-num" style={{ margin: "40px 0 -10px" }}>
+      <p className="zm-mark-num" style={{ margin: "40px 0 14px" }}>
         your editing
       </p>
       <RadioGroup
@@ -469,7 +469,7 @@ export default function ClipperApplicationForm() {
       <TextField name="editing_software" label="editing software you use" errors={errors} placeholder="optional" />
       <TextareaField name="sample_clips" label="link to 2 or 3 clips you edited" placeholder="optional" errors={errors} />
 
-      <p className="zm-mark-num" style={{ margin: "40px 0 -10px" }}>
+      <p className="zm-mark-num" style={{ margin: "40px 0 14px" }}>
         commitment
       </p>
       <SelectField name="clips_per_day" label="clips you can post per day" options={CLIPS_PER_DAY_OPTIONS} required errors={errors} />
@@ -477,7 +477,7 @@ export default function ClipperApplicationForm() {
       <TextareaField name="paid_clipping_details" label="if yes, briefly describe" placeholder="optional" errors={errors} />
       <TextareaField name="notes" label="anything else we should know" placeholder="optional" errors={errors} />
 
-      <p className="zm-mark-num" style={{ margin: "40px 0 -10px" }}>
+      <p className="zm-mark-num" style={{ margin: "40px 0 14px" }}>
         consent
       </p>
       <CheckboxField
@@ -492,7 +492,7 @@ export default function ClipperApplicationForm() {
       />
 
       {status === "error" && (
-        <p style={{ color: "var(--zm-orange)", fontSize: "0.85rem", marginTop: "20px" }}>
+        <p className="zm-err" style={{ fontSize: "0.85rem", marginTop: "20px" }}>
           {errorMessage} You can also reach us directly at{" "}
           <a href={`mailto:${SITE.email}`} className="zm-link">
             {SITE.email}

@@ -86,7 +86,7 @@ export default async function ReviewsPage() {
         </div>
       </section>
 
-      <section className="zm-sec" id="write">
+      <section className="zm-sec zm-silver" id="write">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">02</span>

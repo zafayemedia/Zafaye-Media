@@ -4,7 +4,8 @@ import Link from "next/link";
 import FeaturedReviews from "@/components/FeaturedReviews";
 import Lines from "@/components/motion/Lines";
 import CountUpResult from "@/components/motion/CountUpResult";
-import { findCaseStudy } from "@/lib/clients";
+import Marquee from "@/components/work/Marquee";
+import { CLIENTS, findCaseStudy } from "@/lib/clients";
 import { SITE } from "@/lib/constants";
 import { CASE_STUDIES } from "@/lib/portfolio-data";
 import { SERVICES } from "@/lib/services-data";
@@ -72,15 +73,6 @@ const FEATURED = CASE_STUDIES.find((c) => c.client === "MyLight.pk")!;
 
 // Phones only: real ads from the case study, so the section is not all text.
 const FEATURED_ADS = (findCaseStudy("mylight")?.caseStudy?.statics ?? []).slice(1, 7);
-
-const TRUST_NAMES = [
-  "Thaheem Farms",
-  "Vero Eyewear",
-  "Indus Gems US",
-  "Shumaila Asad",
-  "LRN Online Academy",
-  "Jacquard Gallery",
-];
 
 const PROCESS_STEPS = [
   {
@@ -199,7 +191,7 @@ export default function Home() {
       </section>
 
       {/* 02 what we do */}
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">02</span>
@@ -281,7 +273,7 @@ export default function Home() {
       </section>
 
       {/* 04 ways to start */}
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">04</span>
@@ -373,21 +365,23 @@ export default function Home() {
             <span className="zm-go">&#8594;</span>
           </Link>
 
-          {TRUST_NAMES.length > 0 && (
-            <div className="zm-trust">
-              <span className="zm-lbl">trusted by</span>
-              <div className="zm-names">
-                {TRUST_NAMES.map((name) => (
-                  <span key={name}>{name}</span>
-                ))}
-              </div>
-            </div>
-          )}
+          <p className="zm-trust-lbl">trusted by</p>
+        </div>
+        {/* the same list as /work, from clients.json */}
+        <div className="zm-mq-band">
+          <Marquee seconds={90} reverse label="trusted by">
+            {CLIENTS.map((client) => (
+              <span className="zm-mq-word" key={client.name}>
+                {client.name}
+                <i />
+              </span>
+            ))}
+          </Marquee>
         </div>
       </section>
 
       {/* 06 how it runs */}
-      <section className="zm-sec">
+      <section className="zm-sec zm-silver">
         <div className="zm-wrap">
           <div className="zm-sec-label">
             <span className="zm-mark-num">06</span>

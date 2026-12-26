@@ -12,14 +12,17 @@ function amount(price: string) {
 export default function ServiceTiers({
   service,
   number,
+  silver = false,
   children,
 }: {
   service: Service;
   number: string;
+  // light section, so neighboring services alternate
+  silver?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="zm-sec" id={service.id}>
+    <section className={`zm-sec${silver ? " zm-silver" : ""}`} id={service.id}>
       <div className="zm-wrap">
         <div className="zm-sec-label">
           <span className="zm-mark-num">{number}</span>
