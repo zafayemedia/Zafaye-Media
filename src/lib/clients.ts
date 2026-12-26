@@ -31,9 +31,10 @@ export type CaseStudy = {
   videos: VideoCreative[];
   story: Block[];
   steps: Block[];
-  // null leaves the proof slot empty
+  // null leaves proof out. Without a quote it shows under the results.
   proof: (Picture & { alt: string; caption?: string }) | null;
-  quote: { text: string; by: string };
+  // Only with the client's permission. null leaves the section out.
+  quote: { text: string; by: string } | null;
 };
 
 export type Client = {

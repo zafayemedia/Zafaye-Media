@@ -6,7 +6,7 @@ import Marquee from "@/components/work/Marquee";
 import StaticTile, { EmptyTile } from "@/components/work/StaticTile";
 import VideoTile from "@/components/work/VideoTile";
 import Lines from "@/components/motion/Lines";
-import { CLIENTS, findCaseStudy } from "@/lib/clients";
+import { CLIENTS, findCaseStudy, type CaseStudy } from "@/lib/clients";
 
 export const dynamicParams = false;
 
@@ -21,6 +21,25 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     title: `${client.name} Case Study | Zafaye Media`,
     description: client.caseStudy.intro,
   };
+}
+
+function Proof({ proof }: { proof: NonNullable<CaseStudy["proof"]> }) {
+  return (
+    <figure className="zm-cs-proof-fig">
+      <div className="zm-cs-proof-scroll" role="region" aria-label="Ads Manager screenshot" tabIndex={0}>
+        {/* unoptimized keeps the small text in the screenshot sharp */}
+        <Image
+          src={proof.src}
+          width={proof.width}
+          height={proof.height}
+          alt={proof.alt}
+          className="zm-cs-proof"
+          unoptimized
+        />
+      </div>
+      {proof.caption && <figcaption>{proof.caption}</figcaption>}
+    </figure>
+  );
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
@@ -72,6 +91,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             ))}
           </dl>
           {study.resultsNote && <p className="zm-cs-note">{study.resultsNote}</p>}
+          {study.proof && !study.quote && <Proof proof={study.proof} />}
         </div>
       </section>
 
@@ -87,7 +107,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <StaticTile key={item.label} item={item} />
           ))}
         </Marquee>
-        <Marquee seconds={110} copies={4} label="video creatives">
+        <Marquee seconds={110} copies={study.videos.length < 6 ? 8 : 4} label="video creatives">
           {study.videos.map((item) =>
             item.src ? (
               <VideoTile key={item.label} item={{ ...item, src: item.src }} />
@@ -123,51 +143,41 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      <section className="zm-sec">
-        <div className="zm-wrap">
-          <div className="zm-sec-label">
-            <span className="zm-mark-num">04</span>
-            <h2>proof</h2>
-          </div>
-          {study.proof ? (
-            <figure className="zm-cs-proof-fig">
-              <div className="zm-cs-proof-scroll" role="region" aria-label="Ads Manager screenshot" tabIndex={0}>
-                {/* unoptimized keeps the small text in the screenshot sharp */}
-                <Image
-                  src={study.proof.src}
-                  width={study.proof.width}
-                  height={study.proof.height}
-                  alt={study.proof.alt}
-                  className="zm-cs-proof"
-                  unoptimized
-                />
+      {/* Proof and quote come as a pair, so black and silver keep alternating */}
+      {study.quote && (
+        <>
+          {study.proof && (
+            <section className="zm-sec">
+              <div className="zm-wrap">
+                <div className="zm-sec-label">
+                  <span className="zm-mark-num">04</span>
+                  <h2>proof</h2>
+                </div>
+                <Proof proof={study.proof} />
               </div>
-              {study.proof.caption && <figcaption>{study.proof.caption}</figcaption>}
-            </figure>
-          ) : (
-            <div className="zm-cs-proof zm-cs-proof-empty" />
+            </section>
           )}
-        </div>
-      </section>
 
-      <section className="zm-sec zm-silver">
-        <div className="zm-wrap">
-          <div className="zm-sec-label">
-            <span className="zm-mark-num">05</span>
-            <h2>client words</h2>
-          </div>
-          <figure className="zm-cs-quote">
-            <blockquote>&ldquo;{study.quote.text}&rdquo;</blockquote>
-            <figcaption>{study.quote.by}</figcaption>
-          </figure>
-        </div>
-      </section>
+          <section className="zm-sec zm-silver">
+            <div className="zm-wrap">
+              <div className="zm-sec-label">
+                <span className="zm-mark-num">{study.proof ? "05" : "04"}</span>
+                <h2>client words</h2>
+              </div>
+              <figure className="zm-cs-quote">
+                <blockquote>&ldquo;{study.quote.text}&rdquo;</blockquote>
+                <figcaption>{study.quote.by}</figcaption>
+              </figure>
+            </div>
+          </section>
+        </>
+      )}
 
       <section className="zm-cta">
         <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
-            <span className="zm-mark-num">06</span>
+            <span className="zm-mark-num">{study.quote ? (study.proof ? "06" : "05") : "04"}</span>
             <h2>your turn</h2>
           </div>
           <Lines

@@ -20,7 +20,7 @@ export default function Marquee({
   // reverse slides right
   reverse?: boolean;
   // even number, high enough that half the track is wider than the screen
-  copies?: 2 | 4;
+  copies?: 2 | 4 | 8;
   className?: string;
   label: string;
 }) {

@@ -230,7 +230,180 @@
       }
     },
     {
-      "name": "Opure PK"
+      "name": "Opure PK",
+      "tags": [
+        "paid social"
+      ],
+      "card": {
+        "value": "30 to 109",
+        "label": "purchases a month, October to November"
+      },
+      "caseStudy": {
+        "slug": "opure",
+        "logo": {
+          "src": "/images/work/opure/logo.webp",
+          "width": 640,
+          "height": 144
+        },
+        "headline": [
+          "109 orders,",
+          "up from 30."
+        ],
+        "intro": "Opure sells natural products in Pakistan. We run its Meta ads, design the static creatives and write the ad copy.",
+        "facts": [
+          {
+            "label": "industry",
+            "value": "food and agriculture"
+          },
+          {
+            "label": "services",
+            "value": "Meta ads, static creatives, ad copy, landing page"
+          },
+          {
+            "label": "period",
+            "value": "27 September 2026 to present"
+          },
+          {
+            "label": "ad spend",
+            "value": "PKR 316K"
+          }
+        ],
+        "results": [
+          {
+            "value": "30 to 109",
+            "label": "purchases a month, October to November"
+          },
+          {
+            "value": "274",
+            "label": "website purchases, all campaigns"
+          },
+          {
+            "value": "21%",
+            "label": "lower cost per purchase, October to November"
+          },
+          {
+            "value": "PKR 1,152",
+            "label": "per purchase, all campaigns"
+          },
+          {
+            "value": "1.7x",
+            "label": "return on ad spend, all campaigns"
+          },
+          {
+            "value": "PKR 525K",
+            "label": "in tracked sales, all campaigns"
+          }
+        ],
+        "resultsNote": "Purchases tracked by Meta. October is 1 to 29 October and November is 30 October to 30 November 2026. All campaigns covers the work so far.",
+        "statics": [
+          {
+            "label": "static 01",
+            "src": "/images/work/opure/static-01.webp",
+            "alt": "Opure ad: Not your usual berry, amla powder with falling amla"
+          },
+          {
+            "label": "static 02",
+            "src": "/images/work/opure/static-02.webp",
+            "alt": "Opure ad: 11.11 mega sale on the whole Opure range"
+          },
+          {
+            "label": "static 03",
+            "src": "/images/work/opure/static-03.webp",
+            "alt": "Opure ad: Not your usual dry fruit, sea buckthorn berries"
+          },
+          {
+            "label": "static 04",
+            "src": "/images/work/opure/static-04.webp",
+            "alt": "Opure ad: Free delivery on every order this 11.11, delivery truck full of products"
+          },
+          {
+            "label": "static 05",
+            "src": "/images/work/opure/static-05.webp",
+            "alt": "Opure ad: Not your usual greens, moringa leaf powder"
+          },
+          {
+            "label": "static 06",
+            "src": "/images/work/opure/static-06.webp",
+            "alt": "Opure ad: Pick the right one, a claw lifting moringa leaf capsules"
+          },
+          {
+            "label": "static 07",
+            "src": "/images/work/opure/static-07.webp",
+            "alt": "Opure ad: Not your usual powder, beetroot powder with falling beetroot"
+          },
+          {
+            "label": "static 08",
+            "src": "/images/work/opure/static-08.webp",
+            "alt": "Opure ad: Still in your cart, a shopping cart full of products"
+          },
+          {
+            "label": "static 09",
+            "src": "/images/work/opure/static-09.webp",
+            "alt": "Opure ad: How to spot fake shilajit in 60 seconds"
+          },
+          {
+            "label": "static 10",
+            "src": "/images/work/opure/static-10.webp",
+            "alt": "Opure ad: 15 minutes, a fuller morning, chia seeds with a glass of chia water"
+          }
+        ],
+        "videos": [
+          {
+            "label": "video 01",
+            "src": "/images/work/opure/video-01.mp4",
+            "poster": "/images/work/opure/video-01.webp",
+            "creator": true
+          },
+          {
+            "label": "video 02",
+            "src": "/images/work/opure/video-02.mp4",
+            "poster": "/images/work/opure/video-02.webp",
+            "creator": true
+          },
+          {
+            "label": "video 03",
+            "src": "/images/work/opure/video-03.mp4",
+            "poster": "/images/work/opure/video-03.webp",
+            "creator": true
+          },
+          {
+            "label": "video 04",
+            "src": "/images/work/opure/video-04.mp4",
+            "poster": "/images/work/opure/video-04.webp",
+            "creator": true
+          }
+        ],
+        "story": [
+          {
+            "title": "challenge",
+            "body": "Sales were inconsistent. The client had no time to make creatives and wanted one team to handle all of the marketing."
+          },
+          {
+            "title": "approach",
+            "body": "We started with creative research and tested different variations. Then we built traffic, testing, scaling and retargeting campaigns, and kept new creatives coming."
+          },
+          {
+            "title": "result",
+            "body": "Sales are consistent, at 4 to 8 orders a day on average. We are still working to bring the cost per purchase down."
+          }
+        ],
+        "steps": [
+          {
+            "title": "test",
+            "body": "1 creative per ad set"
+          },
+          {
+            "title": "scale",
+            "body": "Winners in a CBO campaign"
+          },
+          {
+            "title": "retarget",
+            "body": "Visitors and cart abandoners"
+          }
+        ],
+        "proof": null,
+        "quote": null
+      }
     },
     {
       "name": "Tactron International"
