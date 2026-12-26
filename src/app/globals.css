@@ -2504,7 +2504,7 @@ body::before {
   }
 }
 
-/* three tiers stay side by side down to phone widths */
+/* three tiers side by side on tablets and up, cards that swipe on phones */
 .zm-panels.zm-tiergrid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -2520,57 +2520,31 @@ body::before {
   }
 }
 @media (max-width: 760px) {
+  .zm-panels.zm-tiergrid {
+    display: flex;
+    gap: 12px;
+    margin-inline: -28px;
+    padding: 0 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 28px;
+    scrollbar-width: none;
+    background: none;
+    border: 0;
+  }
+  .zm-tiergrid::-webkit-scrollbar {
+    display: none;
+  }
   .zm-tiergrid .zm-panel {
-    padding: 18px 9px;
-  }
-  .zm-tier-top {
-    gap: 4px 8px;
-    margin-bottom: 12px;
-  }
-  .zm-tiergrid .zm-panel .zm-n {
-    font-size: 0.7rem;
-  }
-  .zm-tiergrid .zm-pop,
-  .zm-tiergrid .zm-cap-flag {
-    font-size: 0.64rem;
-    line-height: 1.3;
-  }
-  .zm-tiergrid .zm-name {
-    font-size: 1.1rem;
-  }
-  .zm-tiergrid .zm-note {
-    font-size: 0.76rem;
-    line-height: 1.45;
-    margin-top: 8px;
+    flex: 0 0 min(80%, 320px);
+    min-width: 0;
+    padding: 26px 24px;
+    border: 1px solid var(--zm-line);
+    scroll-snap-align: start;
   }
   .zm-tiergrid .zm-amt {
-    font-size: 1rem;
-    letter-spacing: -0.02em;
-    margin-top: 14px;
-  }
-  .zm-tiergrid .zm-amt small {
-    font-size: 0.66rem;
-    margin-top: 6px;
-    line-height: 1.4;
-  }
-  .zm-tiergrid ul {
-    margin-top: 16px;
-    gap: 8px;
-  }
-  .zm-tiergrid li {
-    font-size: 0.74rem;
-    line-height: 1.4;
-    padding-left: 9px;
-  }
-  .zm-tiergrid li::before {
-    width: 5px;
-  }
-  .zm-tiergrid .zm-start {
-    margin-top: 18px;
-    padding-top: 12px;
-    font-size: 0.72rem;
-    align-items: flex-end;
-    gap: 6px;
+    font-size: 1.8rem;
   }
 }
 
