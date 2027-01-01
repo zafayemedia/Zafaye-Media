@@ -413,7 +413,8 @@
         "paid social"
       ],
       "card": {
-        "label": "Meta ads for a fashion wear manufacturer, aimed at brands in the US",
+        "value": "$2.13",
+        "label": "cost per messaging lead in the USA",
         "summary": "Meta ads aimed at fashion brands in the US. We tested creatives on different pain points, and the messages coming in are relevant and consistent."
       },
       "caseStudy": {
@@ -424,8 +425,8 @@
           "height": 227
         },
         "headline": [
-          "fashion brands,",
-          "in the inbox."
+          "$2.13 per lead,",
+          "in the USA."
         ],
         "intro": "Tactron makes high end fashion wear for other brands. We run its Meta ads in the US, design the static creatives, edit the video and write the ad copy.",
         "facts": [
@@ -492,7 +493,7 @@
           },
           {
             "title": "result",
-            "body": "Relevant messages from fashion brands, coming in consistently."
+            "body": "Relevant messages from fashion brands, coming in consistently, at $2.13 per messaging lead."
           }
         ],
         "stepsTitle": "pain points we tested",
