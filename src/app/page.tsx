@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FeaturedReviews from "@/components/FeaturedReviews";
 import Lines from "@/components/motion/Lines";
+import ClientMark from "@/components/work/ClientMark";
 import Marquee from "@/components/work/Marquee";
 import { CLIENTS, caseStudyHref } from "@/lib/clients";
 import { SITE } from "@/lib/constants";
@@ -375,7 +376,7 @@ export default function Home() {
           <Marquee seconds={90} reverse label="trusted by">
             {CLIENTS.map((client) => (
               <span className="zm-mq-word" key={client.name}>
-                {client.name}
+                <ClientMark client={client} />
                 <i />
               </span>
             ))}

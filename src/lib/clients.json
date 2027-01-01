@@ -670,16 +670,36 @@
       "name": "Matheza Tutors"
     },
     {
-      "name": "Thaheem Farms"
+      "name": "Thaheem Farms",
+      "logo": {
+        "src": "/images/work/logos/thaheem.webp",
+        "width": 320,
+        "height": 320
+      }
     },
     {
-      "name": "Jacquard Gallery"
+      "name": "Jacquard Gallery",
+      "logo": {
+        "src": "/images/work/logos/jacquard.webp",
+        "width": 150,
+        "height": 150
+      }
     },
     {
-      "name": "Irhamirhaa"
+      "name": "Irhamirhaa",
+      "logo": {
+        "src": "/images/work/logos/irhamirhaa.webp",
+        "width": 150,
+        "height": 150
+      }
     },
     {
-      "name": "Peak Prep Academy"
+      "name": "Peak Prep Academy",
+      "logo": {
+        "src": "/images/work/logos/peakprep.webp",
+        "width": 320,
+        "height": 320
+      }
     },
     {
       "name": "Vero Eyewear"
@@ -691,16 +711,36 @@
       "name": "Professional Hearing Solutions"
     },
     {
-      "name": "Shumaila Asad"
+      "name": "Shumaila Asad",
+      "logo": {
+        "src": "/images/work/logos/shumaila.webp",
+        "width": 256,
+        "height": 256
+      }
     },
     {
-      "name": "Amari"
+      "name": "Amari",
+      "logo": {
+        "src": "/images/work/logos/amari.webp",
+        "width": 320,
+        "height": 320
+      }
     },
     {
-      "name": "Nexora Cosmetics"
+      "name": "Nexora Cosmetics",
+      "logo": {
+        "src": "/images/work/logos/nexora.webp",
+        "width": 150,
+        "height": 150
+      }
     },
     {
-      "name": "EasyPrez"
+      "name": "EasyPrez",
+      "logo": {
+        "src": "/images/work/logos/easyprez.webp",
+        "width": 320,
+        "height": 320
+      }
     },
     {
       "name": "Hyzora"

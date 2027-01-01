@@ -15,7 +15,11 @@ export default function ClientCard({ client, className = "" }: { client: Client;
           <span>{client.card.label}</span>
         </span>
       )}
+      {client.logo && !client.caseStudy && (
+        <Image {...client.logo} alt="" className="zm-pc-tile" loading="eager" />
+      )}
       <span className="zm-pc-foot">
+        {!href && client.logo && <span className="zm-pc-soon">trusted by</span>}
         {logo ? (
           <Image {...logo} alt={client.name} className={`zm-pc-logo${logo.height >= logo.width ? " zm-pc-logo-badge" : ""}`} loading="eager" />
         ) : (
@@ -26,7 +30,7 @@ export default function ClientCard({ client, className = "" }: { client: Client;
             &#8594;
           </span>
         ) : (
-          <span className="zm-pc-soon">case study coming soon</span>
+          !client.logo && <span className="zm-pc-soon">case study coming soon</span>
         )}
       </span>
     </>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import ClientCard from "@/components/work/ClientCard";
+import ClientMark from "@/components/work/ClientMark";
 import Marquee from "@/components/work/Marquee";
 import WorkGrid from "@/components/work/WorkGrid";
 import Lines from "@/components/motion/Lines";
@@ -96,7 +96,7 @@ export default function WorkPage() {
         <Marquee seconds={110} reverse label="trusted by" className="zm-mq-names">
           {CLIENTS.map((client) => (
             <span className="zm-mq-word" key={client.name}>
-              {client.wallLogo ? <Image {...client.wallLogo} alt={client.name} /> : client.name}
+              <ClientMark client={client} />
               <i />
             </span>
           ))}
