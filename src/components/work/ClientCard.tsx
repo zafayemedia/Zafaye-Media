@@ -17,7 +17,7 @@ export default function ClientCard({ client, className = "" }: { client: Client;
       )}
       <span className="zm-pc-foot">
         {logo ? (
-          <Image {...logo} alt={client.name} className="zm-pc-logo" loading="eager" />
+          <Image {...logo} alt={client.name} className={`zm-pc-logo${logo.height >= logo.width ? " zm-pc-logo-badge" : ""}`} loading="eager" />
         ) : (
           <span className="zm-pc-who">{client.name}</span>
         )}

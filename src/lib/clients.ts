@@ -12,7 +12,9 @@ type Block = { title: string; body: string };
 type Picture = { src: string; width: number; height: number };
 
 // A creative without a "src" shows as a labelled placeholder tile.
-export type StaticCreative = { label: string; src?: string; alt?: string };
+// A ratio, such as "1080 / 1233", keeps a creative whole when it is not the
+// shape of the tile.
+export type StaticCreative = { label: string; src?: string; alt?: string; ratio?: string };
 export type VideoCreative = {
   label: string;
   src?: string;

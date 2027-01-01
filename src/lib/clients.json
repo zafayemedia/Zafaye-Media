@@ -516,7 +516,125 @@
       }
     },
     {
-      "name": "LRN Online Academy"
+      "name": "LRN Online Academy",
+      "tags": [
+        "paid social"
+      ],
+      "card": {
+        "value": "9-12",
+        "label": "leads a day",
+        "summary": "Online tutoring ads in Pakistan, started from scratch. We built the offer with the client and tested different variations of the ads."
+      },
+      "caseStudy": {
+        "slug": "lrn",
+        "logo": {
+          "src": "/images/work/lrn/logo.webp",
+          "width": 307,
+          "height": 314
+        },
+        "headline": [
+          "9-12 leads a day,",
+          "from scratch."
+        ],
+        "intro": "LRN teaches primary and secondary students online, on the Cambridge and Oxford curriculums. We run its Meta ads in Pakistan, design the static creatives and write the ad copy.",
+        "facts": [
+          {
+            "label": "industry",
+            "value": "online education"
+          },
+          {
+            "label": "services",
+            "value": "Meta ads, static creatives, ad copy"
+          },
+          {
+            "label": "market",
+            "value": "Pakistan"
+          },
+          {
+            "label": "period",
+            "value": "17 September 2026 to present"
+          }
+        ],
+        "results": [
+          {
+            "value": "9-12",
+            "label": "leads a day"
+          },
+          {
+            "value": "3.05%",
+            "label": "click-through rate"
+          },
+          {
+            "value": "PKR 9.69",
+            "label": "cost per click"
+          },
+          {
+            "value": "PKR 296",
+            "label": "cost per 1,000 impressions"
+          }
+        ],
+        "resultsNote": "Figures from Meta Ads Manager.",
+        "statics": [
+          {
+            "label": "static 01",
+            "src": "/images/work/lrn/static-01.webp",
+            "alt": "LRN ad: Free demo class for Cambridge primary students"
+          },
+          {
+            "label": "static 02",
+            "src": "/images/work/lrn/static-02.webp",
+            "alt": "LRN ad: Free demo class for Oxford curriculum students"
+          },
+          {
+            "label": "static 03",
+            "src": "/images/work/lrn/static-03.webp",
+            "alt": "LRN ad: Group classes now open, grade 1 to 5"
+          },
+          {
+            "label": "static 04",
+            "src": "/images/work/lrn/static-04.webp",
+            "alt": "LRN ad: Online program for Cambridge primary students",
+            "ratio": "1080 / 1233"
+          },
+          {
+            "label": "static 05",
+            "src": "/images/work/lrn/static-05.webp",
+            "alt": "LRN ad: Online program for Oxford curriculum students",
+            "ratio": "1080 / 1149"
+          }
+        ],
+        "videos": [],
+        "story": [
+          {
+            "title": "challenge",
+            "body": "There was no ad account data to work from. We started from scratch."
+          },
+          {
+            "title": "approach",
+            "body": "We built the offer together with the client, then tested different variations of the ads."
+          },
+          {
+            "title": "result",
+            "body": "Consistent and relevant leads, at 9 to 12 a day."
+          }
+        ],
+        "steps": [
+          {
+            "title": "offer",
+            "body": "Free demo class"
+          },
+          {
+            "title": "creatives",
+            "body": "1 set for Cambridge, 1 for Oxford"
+          },
+          {
+            "title": "test",
+            "body": "Different ad variations"
+          }
+        ],
+        "proof": null,
+        "quote": null
+      }
     },
     {
       "name": "Matheza Tutors"

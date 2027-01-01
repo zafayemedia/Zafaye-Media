@@ -2717,6 +2717,9 @@ body::before {
 .zm-pg .zm-pc-logo {
   width: 96px;
 }
+.zm-pc-logo.zm-pc-logo-badge {
+  width: 68px;
+}
 .zm-pc-go {
   transition: transform 0.3s ease;
 }

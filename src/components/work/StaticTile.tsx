@@ -23,8 +23,8 @@ export function EmptyTile({
 export default function StaticTile({ item }: { item: StaticCreative }) {
   if (!item.src) return <EmptyTile label={item.label} />;
   return (
-    <div className="zm-tile">
-      <Image src={item.src} alt={item.alt ?? item.label} fill sizes="280px" />
+    <div className="zm-tile" style={item.ratio ? { aspectRatio: item.ratio, width: "auto" } : undefined}>
+      <Image src={item.src} alt={item.alt ?? item.label} fill sizes="380px" />
     </div>
   );
 }
