@@ -11,7 +11,7 @@ export default function ClientCard({ client, className = "" }: { client: Client;
     <>
       {client.card && (
         <span className="zm-pc-res">
-          <b>{client.card.value}</b>
+          {client.card.value && <b>{client.card.value}</b>}
           <span>{client.card.label}</span>
         </span>
       )}

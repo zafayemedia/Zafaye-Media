@@ -257,10 +257,12 @@ export default function Home() {
                   <span className="zm-cat">{client.tags?.[0]}</span>
                 </div>
                 <p>{client.card?.summary}</p>
-                <div className="zm-w-res">
-                  <b>{client.card?.value}</b>
-                  <span>{client.card?.label}</span>
-                </div>
+                {client.card?.value && (
+                  <div className="zm-w-res">
+                    <b>{client.card.value}</b>
+                    <span>{client.card.label}</span>
+                  </div>
+                )}
               </Link>
             ))}
           </div>

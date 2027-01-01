@@ -3,6 +3,8 @@ import data from "./clients.json";
 // Everything on /work and /work/[slug] comes from clients.json. To add a
 // client's results, fill in "tags", "card" and "caseStudy" for their entry.
 // Every client with a case study is also featured on the homepage.
+// A case study with no figures to show has an empty "results": its page then
+// goes from the work to the creatives to the steps.
 // A client with only a name shows as "case study coming soon", with no link.
 
 type Figure = { value: string; label: string };
@@ -25,6 +27,7 @@ export type CaseStudy = {
   headline: string[];
   intro: string;
   facts: { label: string; value: string }[];
+  // Empty leaves the results section out.
   results: Figure[];
   // Says what the results cover, shown under them.
   resultsNote?: string;
@@ -32,6 +35,8 @@ export type CaseStudy = {
   videos: VideoCreative[];
   story: Block[];
   steps: Block[];
+  // Heading over the steps, when they have their own section.
+  stepsTitle?: string;
   // null leaves proof out. Without a quote it shows under the results.
   proof: (Picture & { alt: string; caption?: string }) | null;
   // Only with the client's permission. null leaves the section out.
@@ -42,8 +47,9 @@ export type Client = {
   name: string;
   // Filter tabs on /work are built from these.
   tags?: string[];
-  // The summary is the text on the homepage card.
-  card?: Figure & { summary: string };
+  // The summary is the text on the homepage card. Without a value, the cards
+  // show words only.
+  card?: { value?: string; label: string; summary: string };
   // Replaces the name in the "trusted by" row.
   wallLogo?: Picture;
   caseStudy?: CaseStudy;

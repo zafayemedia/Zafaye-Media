@@ -2773,6 +2773,14 @@ body::before {
 button.zm-tile {
   cursor: pointer;
 }
+/* one row for both: statics take the height of the videos */
+.zm-mq-mixed .zm-tile {
+  width: 300px;
+  height: 400px;
+}
+.zm-mq-mixed .zm-tile-video {
+  width: 225px;
+}
 .zm-tile img,
 .zm-tile video {
   display: block;
@@ -2920,6 +2928,9 @@ button.zm-tile {
   padding: 0;
   list-style: none;
 }
+.zm-cs-steps.zm-cs-steps-own {
+  margin-top: 0;
+}
 .zm-cs-steps li {
   padding: 28px;
   border: 1px solid var(--zm-line);
@@ -3021,6 +3032,13 @@ button.zm-tile {
   .zm-tile-video {
     width: 180px;
     height: 320px;
+  }
+  .zm-mq-mixed .zm-tile {
+    width: 240px;
+    height: 320px;
+  }
+  .zm-mq-mixed .zm-tile-video {
+    width: 180px;
   }
   .zm-cs-results > div {
     padding: 26px 18px;
@@ -3216,6 +3234,8 @@ button.zm-tile {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
   }
 
   /* homepage: long reviews are shortened, /reviews has them in full */

@@ -408,7 +408,111 @@
       }
     },
     {
-      "name": "Tactron International"
+      "name": "Tactron Intl",
+      "tags": [
+        "paid social"
+      ],
+      "card": {
+        "label": "Meta ads for a fashion wear manufacturer, aimed at brands in the US",
+        "summary": "Meta ads aimed at fashion brands in the US. We tested creatives on different pain points, and the messages coming in are relevant and consistent."
+      },
+      "caseStudy": {
+        "slug": "tactron",
+        "logo": {
+          "src": "/images/work/tactron/logo.webp",
+          "width": 610,
+          "height": 227
+        },
+        "headline": [
+          "fashion brands,",
+          "in the inbox."
+        ],
+        "intro": "Tactron makes high end fashion wear for other brands. We run its Meta ads in the US, design the static creatives, edit the video and write the ad copy.",
+        "facts": [
+          {
+            "label": "industry",
+            "value": "fashion wear manufacturing"
+          },
+          {
+            "label": "services",
+            "value": "Meta ads, static creatives, video editing, ad copy"
+          },
+          {
+            "label": "market",
+            "value": "United States"
+          },
+          {
+            "label": "period",
+            "value": "5 October 2026 to present"
+          }
+        ],
+        "results": [],
+        "statics": [
+          {
+            "label": "static 01",
+            "src": "/images/work/tactron/static-01.webp",
+            "alt": "Tactron ad: Looking for a streetwear manufacturer?"
+          },
+          {
+            "label": "static 02",
+            "src": "/images/work/tactron/static-02.webp",
+            "alt": "Tactron ad: Brand owners are now weighing their hoodies"
+          },
+          {
+            "label": "static 03",
+            "src": "/images/work/tactron/static-03.webp",
+            "alt": "Tactron ad: Got a mockup? That's enough"
+          },
+          {
+            "label": "static 04",
+            "src": "/images/work/tactron/static-04.webp",
+            "alt": "Tactron ad: Still waiting on your manufacturer?"
+          },
+          {
+            "label": "static 05",
+            "src": "/images/work/tactron/static-05.webp",
+            "alt": "Tactron ad: Order 45, get 50"
+          }
+        ],
+        "videos": [
+          {
+            "label": "video 01",
+            "src": "/images/work/tactron/video-01.mp4",
+            "poster": "/images/work/tactron/video-01.webp"
+          }
+        ],
+        "story": [
+          {
+            "title": "challenge",
+            "body": "Tactron was starting Meta ads from scratch. The owner had been running them alone, with no experience on the platform."
+          },
+          {
+            "title": "approach",
+            "body": "We tested a few variations of the creatives, each one built on a different pain point of the brands we wanted to reach."
+          },
+          {
+            "title": "result",
+            "body": "Relevant messages from fashion brands, coming in consistently."
+          }
+        ],
+        "stepsTitle": "pain points we tested",
+        "steps": [
+          {
+            "title": "slow replies",
+            "body": "\"Still waiting on your manufacturer?\""
+          },
+          {
+            "title": "no tech pack",
+            "body": "\"Got a mockup? That's enough.\""
+          },
+          {
+            "title": "fabric weight",
+            "body": "\"Brand owners are now weighing their hoodies.\""
+          }
+        ],
+        "proof": null,
+        "quote": null
+      }
     },
     {
       "name": "LRN Online Academy"
