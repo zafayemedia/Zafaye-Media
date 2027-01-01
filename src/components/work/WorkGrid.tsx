@@ -8,19 +8,12 @@ import { CLIENTS } from "@/lib/clients";
 // on its own once a client with that tag is filled in.
 const ALL = "all";
 const TRUSTED = "trusted by";
-const SOON = "coming soon";
-const TABS = [ALL, ...new Set(CLIENTS.flatMap((c) => c.tags ?? [])), TRUSTED, SOON];
+const TABS = [ALL, ...new Set(CLIENTS.flatMap((c) => c.tags ?? [])), TRUSTED];
 
 export default function WorkGrid() {
   const [tab, setTab] = useState(ALL);
   const shown = CLIENTS.filter(
-    (c) =>
-      tab === ALL ||
-      (tab === TRUSTED
-        ? !c.caseStudy && c.logo
-        : tab === SOON
-          ? !c.caseStudy && !c.logo
-          : c.tags?.includes(tab)),
+    (c) => tab === ALL || (tab === TRUSTED ? !c.caseStudy : c.tags?.includes(tab)),
   );
 
   return (

@@ -702,13 +702,28 @@
       }
     },
     {
-      "name": "Vero Eyewear"
+      "name": "Vero Eyewear",
+      "logo": {
+        "src": "/images/work/logos/vero.webp",
+        "width": 134,
+        "height": 134
+      }
     },
     {
-      "name": "Indus Gems US"
+      "name": "Indus Gems US",
+      "logo": {
+        "src": "/images/work/logos/indusgems.webp",
+        "width": 320,
+        "height": 320
+      }
     },
     {
-      "name": "Professional Hearing Solutions"
+      "name": "Professional Hearing Solutions",
+      "logo": {
+        "src": "/images/work/logos/phs.webp",
+        "width": 320,
+        "height": 320
+      }
     },
     {
       "name": "Shumaila Asad",
@@ -743,7 +758,12 @@
       }
     },
     {
-      "name": "Hyzora"
+      "name": "Hyzora",
+      "logo": {
+        "src": "/images/work/logos/hyzora.webp",
+        "width": 320,
+        "height": 320
+      }
     }
   ]
 }

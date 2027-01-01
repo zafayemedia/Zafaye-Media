@@ -5,8 +5,8 @@ import data from "./clients.json";
 // Every client with a case study is also featured on the homepage.
 // A case study with no figures to show has an empty "results": its page then
 // goes from the work to the creatives to the steps.
-// A client with only a name shows as "case study coming soon", with no link.
-// One with a name and a logo shows as "trusted by", with no link.
+// A client without a case study shows as "trusted by", with its logo if there is
+// one, and no link.
 
 type Figure = { value: string; label: string };
 type Block = { title: string; body: string };
