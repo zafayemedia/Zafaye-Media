@@ -552,7 +552,7 @@
           },
           {
             "label": "period",
-            "value": "17 September 2026 to present"
+            "value": "July 2026 to present"
           }
         ],
         "results": [
@@ -582,28 +582,58 @@
           },
           {
             "label": "static 02",
+            "src": "/images/work/lrn/static-06.webp",
+            "alt": "LRN ad: Is your child falling behind in class?",
+            "ratio": "1 / 1"
+          },
+          {
+            "label": "static 03",
             "src": "/images/work/lrn/static-02.webp",
             "alt": "LRN ad: Free demo class for Oxford curriculum students"
           },
           {
-            "label": "static 03",
+            "label": "static 04",
+            "src": "/images/work/lrn/static-07.webp",
+            "alt": "LRN ad: Your child gets the teacher's full attention",
+            "ratio": "1 / 1"
+          },
+          {
+            "label": "static 05",
             "src": "/images/work/lrn/static-03.webp",
             "alt": "LRN ad: Group classes now open, grade 1 to 5"
           },
           {
-            "label": "static 04",
+            "label": "static 06",
+            "src": "/images/work/lrn/static-08.webp",
+            "alt": "LRN ad: Give your child a head start in the digital age of learning",
+            "ratio": "1 / 1"
+          },
+          {
+            "label": "static 07",
             "src": "/images/work/lrn/static-04.webp",
             "alt": "LRN ad: Online program for Cambridge primary students",
             "ratio": "1080 / 1233"
           },
           {
-            "label": "static 05",
+            "label": "static 08",
+            "src": "/images/work/lrn/static-09.webp",
+            "alt": "LRN ad: Learning today, leading tomorrow",
+            "ratio": "1 / 1"
+          },
+          {
+            "label": "static 09",
             "src": "/images/work/lrn/static-05.webp",
             "alt": "LRN ad: Online program for Oxford curriculum students",
             "ratio": "1080 / 1149"
           }
         ],
-        "videos": [],
+        "videos": [
+          {
+            "label": "video 01",
+            "src": "/images/work/lrn/video-01.mp4",
+            "poster": "/images/work/lrn/video-01.webp"
+          }
+        ],
         "story": [
           {
             "title": "challenge",
