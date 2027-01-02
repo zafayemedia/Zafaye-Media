@@ -42,6 +42,8 @@ export type CaseStudy = {
   social?: {
     title: string;
     body: string;
+    // The client's Instagram profile, linked beside the text.
+    profile?: string;
     reels: VideoCreative[];
     grids: (Picture & { alt: string; caption: string })[];
   };

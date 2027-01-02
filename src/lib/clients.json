@@ -838,7 +838,8 @@
         "videos": [],
         "social": {
           "title": "12 posts a month, planned as one grid.",
-          "body": "Reels, carousels and single posts. Each month is laid out as a full grid first, so the profile reads as one brand and every post has a date.",
+          "body": "Reels, carousels and single posts. Each month is laid out as a full grid first, so the profile reads as one brand and every post has a date. For the latest posts and reels, see the profile itself.",
+          "profile": "https://www.instagram.com/mathezatutors/",
           "reels": [
             {
               "label": "reel 01",

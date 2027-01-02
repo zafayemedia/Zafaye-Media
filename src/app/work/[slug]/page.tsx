@@ -138,6 +138,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 <div className="zm-cs-social-text">
                   <h3>{social.title}</h3>
                   <p>{social.body}</p>
+                  {social.profile && (
+                    <a href={social.profile} target="_blank" rel="noreferrer" className="zm-btn zm-btn-line">
+                      view on instagram <span>&#8594;</span>
+                    </a>
+                  )}
                 </div>
                 <div className="zm-cs-grids zm-swipe">
                   {social.grids.map(({ caption, ...grid }) => (

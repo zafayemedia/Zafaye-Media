@@ -2992,6 +2992,9 @@ button.zm-tile {
   max-width: 62ch;
   color: var(--zm-muted);
 }
+.zm-cs-social-text .zm-btn {
+  margin-top: 26px;
+}
 .zm-cs-grids {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
