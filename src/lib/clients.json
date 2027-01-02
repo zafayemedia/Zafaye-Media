@@ -889,11 +889,11 @@
           ],
           "grids": [
             {
-              "src": "/images/work/matheza/grid-01.webp",
+              "src": "/images/work/matheza/grid-02.webp",
               "width": 1200,
               "height": 2241,
-              "alt": "Instagram grid for Matheza Tutors with 12 dated posts, from 20 October to 20 November",
-              "caption": "20 October to 20 November 2026"
+              "alt": "Instagram grid plan for Matheza Tutors with 12 dated posts, from 25 December to 19 January",
+              "caption": "The current plan, 25 December 2026 to 19 January 2027"
             },
             {
               "src": "/images/work/matheza/grid-03.webp",
@@ -903,11 +903,11 @@
               "caption": "27 November to 20 December 2026"
             },
             {
-              "src": "/images/work/matheza/grid-02.webp",
+              "src": "/images/work/matheza/grid-01.webp",
               "width": 1200,
               "height": 2241,
-              "alt": "Instagram grid plan for Matheza Tutors with 12 dated posts, from 25 December to 19 January",
-              "caption": "The current plan, 25 December 2026 to 19 January 2027"
+              "alt": "Instagram grid for Matheza Tutors with 12 dated posts, from 20 October to 20 November",
+              "caption": "20 October to 20 November 2026"
             }
           ]
         },

@@ -45,6 +45,7 @@ export type CaseStudy = {
     // The client's Instagram profile, linked beside the text.
     profile?: string;
     reels: VideoCreative[];
+    // Newest month first.
     grids: (Picture & { alt: string; caption: string })[];
   };
   story: Block[];
