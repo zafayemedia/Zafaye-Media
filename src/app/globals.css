@@ -2973,8 +2973,7 @@ button.zm-tile {
 /* social media: a few words, then the monthly grids */
 .zm-cs-social {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 56px;
+  gap: 44px;
 }
 .zm-cs-social > * {
   min-width: 0;
@@ -2995,7 +2994,7 @@ button.zm-tile {
 }
 .zm-cs-grids {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 .zm-cs-grids figure {
@@ -3016,7 +3015,6 @@ button.zm-tile {
 }
 @media (max-width: 1000px) {
   .zm-cs-social {
-    grid-template-columns: 1fr;
     gap: 36px;
   }
   .zm-cs-grids.zm-swipe > figure {
@@ -3031,6 +3029,9 @@ button.zm-tile {
 }
 .zm-cs-proof-fig {
   margin: 0;
+}
+.zm-cs-note + .zm-cs-proof-fig {
+  margin-top: 44px;
 }
 .zm-cs-proof-scroll {
   overflow-x: auto;
