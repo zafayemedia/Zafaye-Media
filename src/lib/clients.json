@@ -667,7 +667,276 @@
       }
     },
     {
-      "name": "Matheza Tutors"
+      "name": "Matheza Tutors",
+      "tags": [
+        "paid social",
+        "social media"
+      ],
+      "card": {
+        "value": "AED 15-20",
+        "label": "per lead in the UAE",
+        "summary": "Social media and Meta ads for online tutoring, both started from scratch. The first clients from the ads came within the first week."
+      },
+      "caseStudy": {
+        "slug": "matheza",
+        "logo": {
+          "src": "/images/work/matheza/logo.webp",
+          "width": 600,
+          "height": 319
+        },
+        "headline": [
+          "ads from scratch,",
+          "clients in week 1."
+        ],
+        "intro": "Matheza Tutors teaches Cambridge, Oxford and Edexcel courses online, to students in the Gulf, the US and the UK. We run its social media and its Meta ads, and design everything that goes out on both.",
+        "facts": [
+          {
+            "label": "industry",
+            "value": "online education"
+          },
+          {
+            "label": "services",
+            "value": "social media management, Meta ads, branding, website"
+          },
+          {
+            "label": "market",
+            "value": "Gulf, US and UK"
+          },
+          {
+            "label": "period",
+            "value": "15 September 2026 to present"
+          }
+        ],
+        "results": [
+          {
+            "value": "AED 15-20",
+            "label": "per lead in the UAE"
+          },
+          {
+            "value": "2.5%",
+            "label": "click-through rate"
+          },
+          {
+            "value": "3-4",
+            "label": "new clients a month from ads"
+          },
+          {
+            "value": "AED 1,500",
+            "label": "monthly ad spend, approximate"
+          }
+        ],
+        "resultsNote": "Figures from Meta Ads Manager and from Matheza Tutors.",
+        "statics": [
+          {
+            "label": "static 01",
+            "src": "/images/work/matheza/static-01.webp",
+            "alt": "Matheza Tutors ad: One free hour, then you decide"
+          },
+          {
+            "label": "static 02",
+            "src": "/images/work/matheza/static-02.webp",
+            "alt": "Matheza Tutors ad: Live online 1-on-1 IGCSE, book a free trial"
+          },
+          {
+            "label": "static 03",
+            "src": "/images/work/matheza/static-03.webp",
+            "alt": "Matheza Tutors ad: Still not ready for CAIE?"
+          },
+          {
+            "label": "static 04",
+            "src": "/images/work/matheza/static-04.webp",
+            "alt": "Matheza Tutors ad: 1-on-1 IGCSE, tutors from AED 450 a month",
+            "ratio": "1 / 1"
+          },
+          {
+            "label": "static 05",
+            "src": "/images/work/matheza/static-05.webp",
+            "alt": "Matheza Tutors ad: AS and A Level tutoring, taught one to one",
+            "ratio": "3 / 4"
+          },
+          {
+            "label": "static 06",
+            "src": "/images/work/matheza/static-06.webp",
+            "alt": "Matheza Tutors ad: CAIE prep marathon, A Level"
+          },
+          {
+            "label": "static 07",
+            "src": "/images/work/matheza/static-07.webp",
+            "alt": "Matheza Tutors ad: One to one online classes",
+            "ratio": "3 / 4"
+          },
+          {
+            "label": "static 08",
+            "src": "/images/work/matheza/static-08.webp",
+            "alt": "Matheza Tutors ad: One session, every door after"
+          },
+          {
+            "label": "static 18",
+            "src": "/images/work/matheza/static-18.webp",
+            "alt": "Matheza Tutors ad: We are hiring Cambridge teachers"
+          },
+          {
+            "label": "static 09",
+            "src": "/images/work/matheza/static-09.webp",
+            "alt": "Matheza Tutors ad: Small group online O Levels"
+          },
+          {
+            "label": "static 10",
+            "src": "/images/work/matheza/static-10.webp",
+            "alt": "Matheza Tutors ad: One to one tutoring for IGCSE and O Level",
+            "ratio": "3 / 4"
+          },
+          {
+            "label": "static 11",
+            "src": "/images/work/matheza/static-11.webp",
+            "alt": "Matheza Tutors ad: Better grades begin with the right guidance",
+            "ratio": "3 / 4"
+          },
+          {
+            "label": "static 20",
+            "src": "/images/work/matheza/static-20.webp",
+            "alt": "Matheza Tutors ad: We are hiring, teach from home"
+          },
+          {
+            "label": "static 12",
+            "src": "/images/work/matheza/static-12.webp",
+            "alt": "Matheza Tutors ad: CAIE prep marathon, O Level"
+          },
+          {
+            "label": "static 13",
+            "src": "/images/work/matheza/static-13.webp",
+            "alt": "Matheza Tutors ad: 1-on-1 A Level, tutors from AED 550 a month",
+            "ratio": "1 / 1"
+          },
+          {
+            "label": "static 14",
+            "src": "/images/work/matheza/static-14.webp",
+            "alt": "Matheza Tutors ad: You looked, now sit in one"
+          },
+          {
+            "label": "static 15",
+            "src": "/images/work/matheza/static-15.webp",
+            "alt": "Matheza Tutors ad: Small group O and A Level classes"
+          },
+          {
+            "label": "static 16",
+            "src": "/images/work/matheza/static-16.webp",
+            "alt": "Matheza Tutors ad: One to one tutoring for IGCSE, O and A Levels"
+          },
+          {
+            "label": "static 17",
+            "src": "/images/work/matheza/static-17.webp",
+            "alt": "Matheza Tutors ad: Small group online A Levels"
+          },
+          {
+            "label": "static 19",
+            "src": "/images/work/matheza/static-19.webp",
+            "alt": "Matheza Tutors ad: 1-on-1 O Level, tutors from AED 450 a month",
+            "ratio": "1 / 1"
+          }
+        ],
+        "videos": [],
+        "social": {
+          "title": "12 posts a month, planned as one grid.",
+          "body": "Reels, carousels and single posts. Each month is laid out as a full grid first, so the profile reads as one brand and every post has a date.",
+          "reels": [
+            {
+              "label": "reel 01",
+              "src": "/images/work/matheza/reel-01.mp4",
+              "poster": "/images/work/matheza/reel-01.webp"
+            },
+            {
+              "label": "reel 02",
+              "src": "/images/work/matheza/reel-02.mp4",
+              "poster": "/images/work/matheza/reel-02.webp"
+            },
+            {
+              "label": "reel 03",
+              "src": "/images/work/matheza/reel-03.mp4",
+              "poster": "/images/work/matheza/reel-03.webp"
+            },
+            {
+              "label": "reel 04",
+              "src": "/images/work/matheza/reel-04.mp4",
+              "poster": "/images/work/matheza/reel-04.webp"
+            },
+            {
+              "label": "reel 05",
+              "src": "/images/work/matheza/reel-05.mp4",
+              "poster": "/images/work/matheza/reel-05.webp"
+            },
+            {
+              "label": "reel 06",
+              "src": "/images/work/matheza/reel-06.mp4",
+              "poster": "/images/work/matheza/reel-06.webp"
+            },
+            {
+              "label": "reel 07",
+              "src": "/images/work/matheza/reel-07.mp4",
+              "poster": "/images/work/matheza/reel-07.webp"
+            },
+            {
+              "label": "reel 08",
+              "src": "/images/work/matheza/reel-08.mp4",
+              "poster": "/images/work/matheza/reel-08.webp"
+            },
+            {
+              "label": "reel 09",
+              "src": "/images/work/matheza/reel-09.mp4",
+              "poster": "/images/work/matheza/reel-09.webp"
+            }
+          ],
+          "grids": [
+            {
+              "src": "/images/work/matheza/grid-01.webp",
+              "width": 1200,
+              "height": 2241,
+              "alt": "Instagram grid for Matheza Tutors with 12 dated posts, from 20 October to 20 November",
+              "caption": "20 October to 20 November 2026"
+            },
+            {
+              "src": "/images/work/matheza/grid-02.webp",
+              "width": 1200,
+              "height": 2241,
+              "alt": "Instagram grid plan for Matheza Tutors with 12 dated posts, from 25 December to 19 January",
+              "caption": "The current plan, 25 December 2026 to 19 January 2027"
+            }
+          ]
+        },
+        "story": [
+          {
+            "title": "challenge",
+            "body": "There was no branding and no consistency. Matheza was running its own social media without a strategy, and its Meta ads had to start from scratch."
+          },
+          {
+            "title": "approach",
+            "body": "We built a system: a full design for the social media, a posting strategy and a steady schedule. Then we built the Meta ads the same way. Both got better with time."
+          },
+          {
+            "title": "result",
+            "body": "The social media looks professional and builds trust. The ads bring consistent leads and around 3 to 4 new clients a month, worth around AED 1,000 each. The first ones came within the first week in the UAE."
+          }
+        ],
+        "steps": [
+          {
+            "title": "design",
+            "body": "One look for every post"
+          },
+          {
+            "title": "post",
+            "body": "12 posts a month, on dates"
+          },
+          {
+            "title": "advertise",
+            "body": "Direct ads that say everything"
+          }
+        ],
+        "proof": null,
+        "quote": {
+          "text": "My experience with Zafaye Media has been really good so far. I started with their social media management services, and now I’m also working with them on running ads for my business. They’ve been helping me build my company’s portfolio and improve its online presence. What I appreciate most is their communication. Whenever I have a question or need help with something, I feel comfortable reaching out, and Zakria is always supportive and responds well. I think good communication makes a big difference when two teams are working together, and that’s something I really value about working with them. Overall, I’m happy with the experience so far and appreciate their support. I’m looking forward to continuing to work with them and growing Matheza Tutors together!",
+          "by": "Ramiza Afzal, Matheza Tutors"
+        }
+      }
     },
     {
       "name": "Thaheem Farms",

@@ -47,6 +47,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   if (!client?.caseStudy) notFound();
   const study = client.caseStudy;
   const hasResults = study.results.length > 0;
+  // Otherwise proof shows under the results.
+  const ownProof = Boolean(study.proof && study.quote && !study.social);
 
   const story = (
     <div className="zm-cs-story">
@@ -58,15 +60,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       ))}
     </div>
   );
-  const videos = study.videos.map((item) =>
+  const { social } = study;
+  const videos = (social?.reels ?? study.videos).map((item) =>
     item.src ? (
       <VideoTile key={item.label} item={{ ...item, src: item.src }} />
     ) : (
       <EmptyTile key={item.label} label={item.label} creator={item.creator} video />
     ),
   );
+  const statics = study.statics.map((item) => <StaticTile key={item.label} item={item} />);
   // Too few videos to fill a row of their own: they join the statics.
   const oneRow = videos.length < 3;
+  // Social media and Meta ads take a section each, so later ones move up by one.
+  const num = (n: number) => String(social ? n + 1 : n).padStart(2, "0");
 
   return (
     <div className="zm-page">
@@ -116,40 +122,80 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             story
           )}
           {study.resultsNote && <p className="zm-cs-note">{study.resultsNote}</p>}
-          {study.proof && !study.quote && <Proof proof={study.proof} />}
+          {study.proof && !ownProof && <Proof proof={study.proof} />}
         </div>
       </section>
 
-      <section className="zm-sec">
-        <div className="zm-wrap">
-          <div className="zm-sec-label">
-            <span className="zm-mark-num">02</span>
-            <h2>creatives</h2>
+      {social ? (
+        <>
+          <section className="zm-sec">
+            <div className="zm-wrap">
+              <div className="zm-sec-label">
+                <span className="zm-mark-num">02</span>
+                <h2>social media</h2>
+              </div>
+              <div className="zm-cs-social">
+                <div className="zm-cs-social-text">
+                  <h3>{social.title}</h3>
+                  <p>{social.body}</p>
+                </div>
+                <div className="zm-cs-grids zm-swipe">
+                  {social.grids.map(({ caption, ...grid }) => (
+                    <figure key={grid.src}>
+                      <Image {...grid} alt={grid.alt} sizes="(max-width: 1000px) 320px, 420px" />
+                      <figcaption>{caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <Marquee seconds={110} copies={4} label="reels" className="zm-mq-reels">
+              {videos}
+            </Marquee>
+          </section>
+
+          <section className="zm-sec zm-silver">
+            <div className="zm-wrap">
+              <div className="zm-sec-label">
+                <span className="zm-mark-num">03</span>
+                <h2>meta ads</h2>
+              </div>
+            </div>
+            <Marquee seconds={200} copies={2} reverse label="meta ads">
+              {statics}
+            </Marquee>
+          </section>
+        </>
+      ) : (
+        <section className="zm-sec">
+          <div className="zm-wrap">
+            <div className="zm-sec-label">
+              <span className="zm-mark-num">02</span>
+              <h2>creatives</h2>
+            </div>
           </div>
-        </div>
-        <Marquee
-          seconds={110}
-          copies={4}
-          reverse
-          label={oneRow ? "creatives" : "static creatives"}
-          className={oneRow ? "zm-mq-mixed" : ""}
-        >
-          {oneRow && videos}
-          {study.statics.map((item) => (
-            <StaticTile key={item.label} item={item} />
-          ))}
-        </Marquee>
-        {!oneRow && (
-          <Marquee seconds={110} copies={videos.length < 6 ? 8 : 4} label="video creatives">
-            {videos}
+          <Marquee
+            seconds={110}
+            copies={4}
+            reverse
+            label={oneRow ? "creatives" : "static creatives"}
+            className={oneRow ? "zm-mq-mixed" : ""}
+          >
+            {oneRow && videos}
+            {statics}
           </Marquee>
-        )}
-      </section>
+          {!oneRow && (
+            <Marquee seconds={110} copies={videos.length < 6 ? 8 : 4} label="video creatives">
+              {videos}
+            </Marquee>
+          )}
+        </section>
+      )}
 
-      <section className="zm-sec zm-silver">
+      <section className={`zm-sec${social ? "" : " zm-silver"}`}>
         <div className="zm-wrap">
           <div className="zm-sec-label">
-            <span className="zm-mark-num">03</span>
+            <span className="zm-mark-num">{num(3)}</span>
             <h2>{hasResults ? "the work" : (study.stepsTitle ?? "how we worked")}</h2>
           </div>
           {hasResults && story}
@@ -167,11 +213,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* Proof and quote come as a pair, so black and silver keep alternating */}
       {study.quote && (
         <>
-          {study.proof && (
+          {ownProof && study.proof && (
             <section className="zm-sec">
               <div className="zm-wrap">
                 <div className="zm-sec-label">
-                  <span className="zm-mark-num">04</span>
+                  <span className="zm-mark-num">{num(4)}</span>
                   <h2>proof</h2>
                 </div>
                 <Proof proof={study.proof} />
@@ -182,7 +228,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <section className="zm-sec zm-silver">
             <div className="zm-wrap">
               <div className="zm-sec-label">
-                <span className="zm-mark-num">{study.proof ? "05" : "04"}</span>
+                <span className="zm-mark-num">{num(ownProof ? 5 : 4)}</span>
                 <h2>client words</h2>
               </div>
               <figure className="zm-cs-quote">
@@ -198,7 +244,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <div className="zm-glow--bottom" aria-hidden="true" />
         <div className="zm-wrap">
           <div className="zm-sec-label">
-            <span className="zm-mark-num">{study.quote ? (study.proof ? "06" : "05") : "04"}</span>
+            <span className="zm-mark-num">{num(study.quote ? (ownProof ? 6 : 5) : 4)}</span>
             <h2>your turn</h2>
           </div>
           <Lines

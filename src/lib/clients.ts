@@ -36,6 +36,15 @@ export type CaseStudy = {
   resultsNote?: string;
   statics: StaticCreative[];
   videos: VideoCreative[];
+  // Organic posts we made, kept apart from the ads: the page then has a "social
+  // media" and a "meta ads" section in place of "creatives", with "statics" as the
+  // ads. It needs results and a quote, so black and silver keep alternating.
+  social?: {
+    title: string;
+    body: string;
+    reels: VideoCreative[];
+    grids: (Picture & { alt: string; caption: string })[];
+  };
   story: Block[];
   steps: Block[];
   // Heading over the steps, when they have their own section.

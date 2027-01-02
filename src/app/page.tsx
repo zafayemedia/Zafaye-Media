@@ -255,7 +255,7 @@ export default function Home() {
               <Link href={caseStudyHref(client) ?? "/work"} className="zm-w-item" key={client.name}>
                 <div className="zm-w-top">
                   <span className="zm-who">{client.name}</span>
-                  <span className="zm-cat">{client.tags?.[0]}</span>
+                  <span className="zm-cat">{client.tags?.join(", ")}</span>
                 </div>
                 <p>{client.card?.summary}</p>
                 {client.card?.value && (

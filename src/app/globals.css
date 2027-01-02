@@ -2737,6 +2737,11 @@ body::before {
 .zm-pg .zm-pc-logo {
   width: 96px;
 }
+/* keeps the longest figure on one line in the narrow cards */
+.zm-pg .zm-pc-res b {
+  font-size: min(3rem, 11.5vw);
+  white-space: nowrap;
+}
 .zm-pc-logo.zm-pc-logo-badge {
   width: 68px;
 }
@@ -2964,6 +2969,60 @@ button.zm-tile {
   font-size: 1.5rem;
   letter-spacing: -0.02em;
   text-transform: lowercase;
+}
+/* social media: a few words, then the monthly grids */
+.zm-cs-social {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 56px;
+}
+.zm-cs-social > * {
+  min-width: 0;
+}
+.zm-cs-social-text h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-archivo), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-transform: lowercase;
+}
+.zm-cs-social-text p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--zm-muted);
+}
+.zm-cs-grids {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.zm-cs-grids figure {
+  margin: 0;
+}
+.zm-cs-grids img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.zm-cs-grids figcaption {
+  margin-top: 14px;
+  color: var(--zm-muted);
+  font-size: 0.85rem;
+}
+.zm-mq-reels {
+  margin-top: 56px;
+}
+@media (max-width: 1000px) {
+  .zm-cs-social {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .zm-cs-grids.zm-swipe > figure {
+    padding: 0;
+    border: 0;
+  }
 }
 .zm-cs-proof {
   display: block;
